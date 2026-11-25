@@ -7,18 +7,18 @@ const productSchema = new Schema(
             required: [true, "allFields"]
         },
         images: {
-            type: [String], // Define it as an array of strings
+            type: [String],
             required: [true, "allFields"],
             validate: [
                 {
                     validator: function (arr) {
-                        return arr.length <= 4; // Enforce max 4 elements
+                        return arr.length <= 4;
                     },
                     message: "image.exceeds",
                 },
                 {
                     validator: function (arr) {
-                        return arr.every(url => /^https?:\/\/[^\s]+$/.test(url)); // Regex validation for each item
+                        return arr.every(url => /^https?:\/\/[^\s]+$/.test(url));
                     },
                     message: "image.invalid",
                 },
