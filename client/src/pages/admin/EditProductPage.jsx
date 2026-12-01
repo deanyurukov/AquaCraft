@@ -17,7 +17,10 @@ const EditProductPage = () => {
         if (loading) return;
         setLoading(true);
 
-        const productToEdit = Object.fromEntries(new FormData(e.currentTarget));
+        const formData = new FormData(e.currentTarget);
+        const productToEdit = Object.fromEntries(formData);
+
+        productToEdit.supportedMethods = formData.getAll("supportedMethods");
 
         const [data, error] = await productsService.changeOne(productToEdit, product._id);
 
