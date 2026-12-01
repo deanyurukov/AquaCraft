@@ -15,7 +15,10 @@ const CreateProductPage = () => {
         if (loading) return;
         setLoading(true);
 
-        const productToAdd = Object.fromEntries(new FormData(e.currentTarget));
+        const formData = new FormData(e.currentTarget);
+        const productToAdd = Object.fromEntries(formData);
+
+        productToAdd.supportedMethods = formData.getAll("supportedMethods");
 
         const [data, error] = await productsService.addOne(productToAdd);
 

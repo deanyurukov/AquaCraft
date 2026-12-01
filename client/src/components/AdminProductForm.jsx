@@ -5,6 +5,12 @@ import CreateSelect from "./CreateSelect";
 
 const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
     const { t } = useTranslation();
+    const irrigationMethods = [
+        "drip",
+        "micro",
+        "subsurface",
+        "sprinkler"
+    ];
 
     return (
         <div className="admin-forms">
@@ -27,7 +33,8 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                                 <label className="item method" key={i}>
                                     <input
                                         type="checkbox"
-                                        id={t(`admin.create.supported-methods.content.${i}`)}
+                                        name="supportedMethods"
+                                        value={irrigationMethods[i]}
                                     />
                                     <span>
                                         {t(`admin.create.supported-methods.content.${i}`)}
