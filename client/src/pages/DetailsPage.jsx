@@ -12,7 +12,6 @@ const DetailsPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const [activeUrl, setActiveUrl] = useState(null);
-    const [isInStock, setIsInStock] = useState(true);
 
     async function loadProduct() {
         const product = products.find(p => p._id === id);
@@ -23,7 +22,6 @@ const DetailsPage = () => {
 
         setProductData(product);
         setActiveUrl(product.images[0]);
-        setIsInStock(product.inStock > 0);
     }
 
     useEffect(() => {
@@ -64,7 +62,9 @@ const DetailsPage = () => {
                     </div>
                     <div>
                         <h4>€{Number(productData.price).toFixed(2)}</h4>
-                        <p className={!isInStock ? "no-stock" : ""}>{isInStock ? t("details.inStock") : t("details.noStock")}</p>
+                        { productData?.inStock > 10 && <p>{t("details.inStock")}</p> }
+                        { productData?.inStock <= 0 && <p className="no-stock">{t("details.noStock")}</p> }
+                        { (productData?.inStock > 0 && productData?.inStock <= 10) && <p className="low-stock">{t("details.lowStock")}</p> }
                     </div>
                     <hr />
                     <p>{productData.description}</p>

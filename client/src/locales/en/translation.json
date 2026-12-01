@@ -220,7 +220,8 @@
     },
     "details": {
         "inStock": "in stock",
-        "noStock": "out of stock"
+        "noStock": "out of stock",
+        "lowStock": "low stock"
     },
     "admin": {
         "title": "Admin panel",

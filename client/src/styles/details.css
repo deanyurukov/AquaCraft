@@ -126,6 +126,10 @@
                     &.no-stock {
                         color: #dc3545;
                     }
+
+                    &.low-stock {
+                        color: #ffce09;
+                    }
                 }
             }
 
