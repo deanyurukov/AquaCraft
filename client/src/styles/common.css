@@ -167,7 +167,8 @@ div.form-item {
 
 input.item,
 textarea.item,
-select.item {
+select.item,
+label.item.method {
     border: 2px solid var(--color-gray);
     outline: none;
     width: 100%;

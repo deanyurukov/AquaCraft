@@ -232,7 +232,16 @@
             "inStock": "In stock",
             "description": "Description",
             "image": "Images (max 4; separated by ',')",
-            "submit": "Create"
+            "submit": "Create",
+            "supported-methods": {
+                "title": "Irrigation methods",
+                "content": [
+                    "Drip Irrigation",
+                    "Micro Irrigation",
+                    "Subsurface Irrigation",
+                    "Sprinkler Irrigation"
+                ]
+            }
         },
         "products": {
             "title": "Stock",
