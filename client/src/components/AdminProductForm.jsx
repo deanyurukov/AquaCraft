@@ -30,11 +30,12 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
 
                         {
                             Array(4).fill(0).map((_, i) => (
-                                <label className="item method" key={i}>
+                                <label className="item method" key={product.supportedMethods}>
                                     <input
                                         type="checkbox"
                                         name="supportedMethods"
                                         value={irrigationMethods[i]}
+                                        defaultChecked={product.supportedMethods?.includes(irrigationMethods[i])}
                                     />
                                     <span>
                                         {t(`admin.create.supported-methods.content.${i}`)}

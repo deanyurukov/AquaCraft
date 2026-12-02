@@ -64,6 +64,19 @@ const productSchema = new Schema(
         typeDetails: {
             type: String,
             required: [true, "allFields"],
+        },
+        supportedMethods: {
+            type: [{
+                type: String,
+                enum: [
+                    "drip",
+                    "micro",
+                    "subsurface",
+                    "sprinkler"
+                ]
+            }],
+            required: false,
+            default: [],
         }
     },
     {
