@@ -132,6 +132,11 @@
                         gap: 0.5rem;
                         cursor: pointer;
 
+                        &:has(input:checked) {
+                            border-color: var(--color-primary);
+                            border-radius: 3px;
+                        }
+
                         input {
                             accent-color: var(--color-primary);
                             width: 1rem;
