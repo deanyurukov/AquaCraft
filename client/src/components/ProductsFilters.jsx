@@ -50,12 +50,12 @@ const ProductsFilters = () => {
         <div className="filters">
             <div className="titlebar">
                 <h3>{t("products.filters.title")}</h3>
-                <h4>{t("products.filters.reset")}</h4>
+                <button>{t("products.filters.reset")}</button>
             </div>
 
             {
                 filters.map((el, i) => (
-                    <>
+                    <div className="filter-item">
                         <hr />
 
                         <h5>{el.title}</h5>
@@ -70,7 +70,7 @@ const ProductsFilters = () => {
                                 <span>{option.label}</span>
                             </label>
                         ))}
-                    </>
+                    </div>
                 ))
             }
         </div>
