@@ -26,7 +26,7 @@ const ProductsCatalog = () => {
             <hr />
 
             <div className="stats">
-                <h4><span>7</span> {t("products.title").toLowerCase()}</h4>
+                <h4><strong>7</strong> {t("products.title").toLowerCase()}</h4>
                 <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
             </div>
 
