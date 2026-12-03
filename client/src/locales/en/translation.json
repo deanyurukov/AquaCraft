@@ -90,7 +90,40 @@
         "message": "Are you sure you want to logout?"
     },
     "products": {
-        "title": "Products"
+        "title": "Products",
+        "filters": {
+            "title": "Filters",
+            "reset": "Reset",
+            "productType": {
+                "title": "Product type",
+                "timers": "Timers",
+                "sprinklers": "Sprinklers",
+                "valves": "Valves",
+                "drip": "Drip irrigation",
+                "bundles": "Bundles & kits",
+                "exclusive": "Exclusive products",
+                "parts": "Parts & tools"
+            },
+            "irrigationMethod": {
+                "title": "Irrigation method",
+                "drip": "Drip irrigation",
+                "micro": "Micro irrigation",
+                "subsurface": "Subsurface irrigation",
+                "sprinkler": "Sprinkler irrigation"
+            },
+            "manufacturer": {
+                "title": "Manufacturer",
+                "hunter": "Hunter",
+                "rainBird": "Rain Bird",
+                "rainSpa": "RainSpa",
+                "irritec": "Irritec"
+            },
+            "availability": {
+                "title": "Availability",
+                "inStock": "In stock",
+                "outOfStock": "Out of stock"
+            }
+        }
     },
     "details": {
         "inStock": "in stock",

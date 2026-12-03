@@ -90,7 +90,40 @@
         "message": "Сигурни ли сте, че искате да се отпишете?"
     },
     "products": {
-        "title": "Продукти"
+        "title": "Продукти",
+        "filters": {
+            "title": "Филтри",
+            "reset": "Нулиране",
+            "productType": {
+                "title": "Тип продукт",
+                "timers": "Програматори",
+                "sprinklers": "Разпръсквачи",
+                "valves": "Клапани",
+                "drip": "Капково напояване",
+                "bundles": "Комплекти",
+                "exclusive": "Ексклузивни продукти",
+                "parts": "Части и инструменти"
+            },
+            "irrigationMethod": {
+                "title": "Метод на напояване",
+                "drip": "Капково напояване",
+                "micro": "Микронапояване",
+                "subsurface": "Подпочвено напояване",
+                "sprinkler": "Дъждуване"
+            },
+            "manufacturer": {
+                "title": "Производител",
+                "hunter": "Hunter",
+                "rainBird": "Rain Bird",
+                "rainSpa": "RainSpa",
+                "irritec": "Irritec"
+            },
+            "availability": {
+                "title": "Наличност",
+                "inStock": "В наличност",
+                "outOfStock": "Изчерпан"
+            }
+        }
     },
     "details": {
         "inStock": "в наличност",
