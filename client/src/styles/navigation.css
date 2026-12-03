@@ -12,7 +12,6 @@
     justify-content: center;
     gap: 2.5rem;
     opacity: 0;
-    font-family: var(--font-poppins);
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.5s ease;
 
@@ -64,7 +63,6 @@
     align-items: center;
     background: var(--color-primary);
     padding: 1rem 2rem;
-    font-family: var(--font-poppins);
     gap: 1rem;
 
     &>#responsive-nav {

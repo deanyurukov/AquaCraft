@@ -11,7 +11,6 @@ const ProductsPage = () => {
 
             <div className="content">
                 <ProductsFilters />
-
                 <ProductsCatalog />
             </div>
         </div>

@@ -36,7 +36,6 @@ const LoginPage = () => {
 
             if (error) {
                 throw new Error(error);
-                return;
             }
 
             localStorage.setItem("accessToken", JSON.stringify(loginData.accessToken));

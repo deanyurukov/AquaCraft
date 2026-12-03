@@ -1,4 +1,31 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
+const Filter = ({ el }) => {
+    const [isOpen, setIsOpen] = useState(true);
+
+    return (
+        <div className="filter-item">
+            <hr />
+
+            <div onClick={() => setIsOpen(prev => prev = !prev)}>
+                <h5>{el.title}</h5>
+                <span>{isOpen ? "-" : "+"}</span>
+            </div>
+
+            {isOpen && el.options.map(option => (
+                <label key={option.value}>
+                    <input
+                        type="checkbox"
+                        value={option.value}
+                    />
+
+                    <span>{option.label}</span>
+                </label>
+            ))}
+        </div>
+    );
+}
 
 const ProductsFilters = () => {
     const { t } = useTranslation();
@@ -55,22 +82,7 @@ const ProductsFilters = () => {
 
             {
                 filters.map((el, i) => (
-                    <div className="filter-item">
-                        <hr />
-
-                        <h5>{el.title}</h5>
-
-                        {el.options.map(option => (
-                            <label key={option.value}>
-                                <input
-                                    type="checkbox"
-                                    value={option.value}
-                                />
-
-                                <span>{option.label}</span>
-                            </label>
-                        ))}
-                    </div>
+                    <Filter key={i} el={el} />
                 ))
             }
         </div>

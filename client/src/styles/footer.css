@@ -6,7 +6,6 @@
     flex-direction: column;
     background: #3c3c37;
     padding: 2rem 0;
-    font-family: var(--font-poppins);
 
     &>ul {
         display: flex;
