@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import ProductsFilters from "../components/ProductsFilters";
+import ProductsCatalog from "../components/ProductsCatalog";
 
 const ProductsPage = () => {
     const { t } = useTranslation();
@@ -11,9 +12,7 @@ const ProductsPage = () => {
             <div className="content">
                 <ProductsFilters />
 
-                <div className="products">
-                    <div style={{ height: "50vh" }}>huf</div>
-                </div>
+                <ProductsCatalog />
             </div>
         </div>
     );

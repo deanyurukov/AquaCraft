@@ -123,6 +123,17 @@
                 "inStock": "В наличност",
                 "outOfStock": "Изчерпан"
             }
+        },
+        "sort-by": {
+            "price-asc": "Цена",
+            "price-desc": "Цена",
+            "name-asc": "A - Z",
+            "name-desc": "Z - A",
+            "latest": "Нови"
+        },
+        "stats": {
+            "page": "Страница",
+            "of": "от"
         }
     },
     "details": {
