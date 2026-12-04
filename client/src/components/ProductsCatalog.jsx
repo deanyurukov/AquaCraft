@@ -1,14 +1,16 @@
 import { useTranslation } from "react-i18next";
 import SelectInput from "./SelectInput";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link, useNavigate, useOutletContext } from "react-router-dom";
+import { changeImage } from "../services/helpers.js"
 
 const ProductCard = ({ product }) => {
     const { t } = useTranslation();
     const { user, likeProduct, unlikeProduct, addToCart } = useOutletContext();
+    const navigate = useNavigate();
 
     return (
-        <Link className="product" to={`/products/${product._id}/details`}>
-            <div className="labels">
+        <div className="product" onClick={() => navigate(`/products/${product._id}/details`)}>
+            <div onClick={(e) => e.stopPropagation()} className="labels">
                 {product?.inStock > 10 && <p>{t("details.inStock")}</p>}
                 {product?.inStock <= 0 && <p className="no-stock">{t("details.noStock")}</p>}
                 {(product?.inStock > 0 && product?.inStock <= 10) && <p className="low-stock">{t("details.lowStock")}</p>}
@@ -24,12 +26,12 @@ const ProductCard = ({ product }) => {
                 }
             </div>
 
-            <img src={product.images[0]} alt={product.title} />
+            <img onError={changeImage} src={product.images[0]} alt={product.title} />
 
             <div className="product-content">
                 <h6>
                     {product.company}
-                    ·
+                    <span>·</span> 
                     {t(`products.filters.productType.${product.type}`)}
                 </h6>
 
@@ -37,12 +39,12 @@ const ProductCard = ({ product }) => {
                 <p className="desc">{product.description}</p>
                 <p className="price">€{product.price}</p>
 
-                <div className="buttons">
-                    <Link className="link secondary">{t(`products.view`)}</Link>
+                <div onClick={(e) => e.stopPropagation()} className="buttons">
+                    <Link className="link tertiary">{t(`products.view`)}</Link>
                     <button onClick={() => addToCart(product._id)} className="link primary">{t(`products.buy`)}</button>
                 </div>
             </div>
-        </Link>
+        </div>
     );
 }
 
