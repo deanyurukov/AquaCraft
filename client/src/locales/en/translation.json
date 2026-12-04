@@ -134,7 +134,9 @@
         "stats": {
             "page": "Page",
             "of": "of"
-        }
+        },
+        "view": "View product",
+        "buy": "Buy"
     },
     "details": {
         "inStock": "in stock",

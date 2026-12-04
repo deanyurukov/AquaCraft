@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
 import ProductsFilters from "../components/ProductsFilters";
 import ProductsCatalog from "../components/ProductsCatalog";
+import { useOutletContext } from "react-router-dom";
 
 const ProductsPage = () => {
     const { t } = useTranslation();
+    const { products, setProducts } = useOutletContext();
 
     return (
         <div id="products">
@@ -11,7 +13,7 @@ const ProductsPage = () => {
 
             <div className="content">
                 <ProductsFilters />
-                <ProductsCatalog />
+                <ProductsCatalog products={products} />
             </div>
         </div>
     );
