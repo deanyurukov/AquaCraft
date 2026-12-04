@@ -263,8 +263,27 @@
                             line-clamp: 3;
                             -webkit-line-clamp: 3;
                             -webkit-box-orient: vertical;
-                            line-height: 24px;
-                            height: calc(3 * 24px);
+                            line-height: 1.5rem;
+                            height: calc(3 * 1.5rem);
+                        }
+
+                        p.price {
+                            color: var(--color-gray);
+                            font-size: 1.2rem;
+                        }
+
+                        .buttons {
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            gap: 1rem;
+
+                            a, button {
+                                text-align: center;
+                            }
+
+                            a {
+                                border-color: var(--color-primary);
+                            }
                         }
                     }
                 }

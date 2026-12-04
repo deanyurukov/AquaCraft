@@ -37,11 +37,13 @@ const ProductCard = ({ product }) => {
 
                 <h5>{product.title}</h5>
                 <p className="desc">{product.description}</p>
-                <p className="price">€{product.price}</p>
+                <p className="price">€{(product.price).toFixed(2)}</p>
 
-                <div onClick={(e) => e.stopPropagation()} className="buttons">
+                <div className="buttons">
                     <Link className="link tertiary">{t(`products.view`)}</Link>
-                    <button onClick={() => addToCart(product._id)} className="link primary">{t(`products.buy`)}</button>
+                    <button onClick={(e) => {
+                        e.stopPropagation(); addToCart(product._id)
+                    }} className="link primary">{t(`products.buy`)}</button>
                 </div>
             </div>
         </div>
