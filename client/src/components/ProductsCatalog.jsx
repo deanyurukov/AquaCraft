@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import SelectInput from "./SelectInput";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
-import { changeImage } from "../services/helpers.js"
+import { changeImage } from "../services/helpers.js";
+import Pagination from "../components/Pagination";
 
 const ProductCard = ({ product }) => {
     const { t } = useTranslation();
@@ -31,7 +32,7 @@ const ProductCard = ({ product }) => {
             <div className="product-content">
                 <h6>
                     {product.company}
-                    <span>·</span> 
+                    <span>·</span>
                     {t(`products.filters.productType.${product.type}`)}
                 </h6>
 
@@ -84,10 +85,12 @@ const ProductsCatalog = ({ products }) => {
             <div className="products">
                 {
                     products.map((el, i) => (
-                        <ProductCard key={i} product={el} />
+                        i != 0 && <ProductCard key={i} product={el} />
                     ))
                 }
             </div>
+
+            <Pagination />
         </div>
     );
 }
