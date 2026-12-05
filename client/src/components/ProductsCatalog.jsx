@@ -85,7 +85,7 @@ const ProductsCatalog = ({ products }) => {
             <div className="products">
                 {
                     products.map((el, i) => (
-                        i != 0 && <ProductCard key={i} product={el} />
+                        <ProductCard key={i} product={el} />
                     ))
                 }
             </div>

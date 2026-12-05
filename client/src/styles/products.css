@@ -180,6 +180,12 @@
                     align-items: center;
                     gap: 0.8rem;
                     position: relative;
+                    transition: all 0.2s linear;
+                    cursor: pointer;
+
+                    &:hover {
+                        border-color: var(--color-primary);
+                    }
 
                     .labels {
                         display: flex;
