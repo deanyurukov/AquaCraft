@@ -91,6 +91,7 @@
     },
     "products": {
         "title": "Products",
+        "empty": "No products match this filter yet!",
         "filters": {
             "title": "Filters",
             "reset": "Reset",
