@@ -39,7 +39,7 @@ router.use((req, res, next) => {
 
 const apiLimiter = rateLimit({
     windowMs: 60 * 1000,
-    limit: process.env.NODE_ENV === "test" ? 1000 : 30,
+    limit: process.env.NODE_ENV === "test" ? 1000 : 70,
     standardHeaders: "draft-8",
     legacyHeaders: false,
     message: {
