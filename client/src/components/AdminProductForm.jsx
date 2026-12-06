@@ -55,7 +55,6 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                                     name={`specs.${spec.name}`}
                                     type={spec.type}
                                     min={spec.type === "number" ? 0 : null}
-                                    max={spec.type === "number" ? 1000 : null}
                                     value={product.specs?.[spec.name] ?? ""}
                                 />
                             )

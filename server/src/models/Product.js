@@ -77,6 +77,53 @@ const productSchema = new Schema(
             }],
             required: false,
             default: [],
+        },
+        specs: {
+            controlZones: Number,
+            startTimes: Number,
+            connectivity: {
+                type: String,
+                enum: ["wired", "wifi", "bluetooth", "wifi-bluetooth"]
+            },
+
+            sprayPattern: {
+                type: String,
+                enum: ["circular", "rectangular", "adjustable"]
+            },
+            throwRange: Number,
+            flowRate: Number,
+
+            connectionSize: {
+                type: String,
+                enum: ["1/2", "3/4", "1", "1-1/2", "2"]
+            },
+            workingPressure: Number,
+            maximumFlow: Number,
+
+            emitterFlow: Number,
+            emitterSpacing: Number,
+            operatingPressure: Number,
+
+            coverageArea: Number,
+            includedComponents: String,
+            installationLevel: {
+                type: String,
+                enum: ["beginner", "intermediate", "advanced"]
+            },
+
+            keyTechnology: String,
+            systemCompatibility: String,
+            warranty: Number,
+
+            fittingSize: {
+                type: String,
+                enum: ["1/2", "3/4", "1", "1-1/2", "2"]
+            },
+            material: {
+                type: String,
+                enum: ["pvc", "pp", "pe", "brass", "stainless-steel"]
+            },
+            compatibleSystems: String
         }
     },
     {
