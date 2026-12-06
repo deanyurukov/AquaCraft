@@ -19,24 +19,31 @@ const CreateProductPage = () => {
         const productToAdd = Object.fromEntries(formData);
 
         productToAdd.supportedMethods = formData.getAll("supportedMethods");
-        console.log(formData);
-        console.log(productToAdd);
 
-        // const [data, error] = await productsService.addOne(productToAdd);
+        productToAdd.specs = {};
 
-        // if (error) {
-        //     getErrorAndDisplay(error);
-        //     setLoading(false);
-        //     return;
-        // }
+        for (const [key, value] of Object.entries(productToAdd)) {
+            if (key.startsWith("specs.")) {
+                productToAdd.specs[key.split(".")[1]] = value;
+                delete productToAdd[key];
+            }
+        }
 
-        // setProducts(prev => {
-        //     prev.push(data.data);
-        //     return [...prev];
-        // });
+        const [data, error] = await productsService.addOne(productToAdd);
 
-        // getErrorAndDisplay(data.message);
-        // navigate("/products");
+        if (error) {
+            getErrorAndDisplay(error);
+            setLoading(false);
+            return;
+        }
+
+        setProducts(prev => {
+            prev.push(data.data);
+            return [...prev];
+        });
+
+        getErrorAndDisplay(data.message);
+        navigate("/products");
         setLoading(false);
     }
 
