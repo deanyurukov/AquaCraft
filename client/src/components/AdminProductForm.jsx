@@ -2,15 +2,24 @@ import { useTranslation } from "react-i18next";
 import Input from "./Input";
 import CreateImage from "./CreateImage";
 import CreateSelect from "./CreateSelect";
+import { useEffect, useState } from "react";
+import { productSpecsData } from "../data/specs-data";
+import SelectInput from "./SelectInput";
 
 const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
     const { t } = useTranslation();
+    const [type, setType] = useState("timers");
+
     const irrigationMethods = [
         "drip",
         "micro",
         "subsurface",
         "sprinkler"
     ];
+
+    useEffect(() => {
+        product.type && setType(product.type);
+    }, [product]);
 
     return (
         <div className="admin-forms">
@@ -23,7 +32,34 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                     <Input label={`${t("admin.create.price")}*`} name={"price"} value={product.price} />
                     <Input label={`${t("admin.create.inStock")}*`} name={"inStock"} type={"number"} min={0} value={product.inStock} />
 
-                    <CreateSelect defaultValues={product} />
+                    <CreateSelect type={type} setType={setType} typeDetails={product.typeDetails} company={product.company} />
+
+                    {
+                        productSpecsData[type].map(spec => (
+                            spec.type === "select" ? (
+                                <div className="form-item" key={spec.name}>
+                                    <label htmlFor={`specs.${spec.name}`}>{t(spec.key)}</label>
+                                    <SelectInput
+                                        name={`specs.${spec.name}`}
+                                        options={spec.options.map(option => ({
+                                            ...option,
+                                            text: t(option.text)
+                                        }))}
+                                        defaultValue={product.specs?.[spec.name] ?? ""}
+                                    />
+                                </div>
+                            ) : (
+                                <Input
+                                    key={spec.name}
+                                    label={t(spec.key)}
+                                    name={`specs.${spec.name}`}
+                                    type={spec.type}
+                                    min={spec.type === "number" ? 0 : null}
+                                    value={product.specs?.[spec.name] ?? ""}
+                                />
+                            )
+                        ))
+                    }
 
                     <div className="form-item supported-methods">
                         <legend>{`${t("admin.create.supported-methods.title")}*`}</legend>

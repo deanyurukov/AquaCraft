@@ -1,10 +1,8 @@
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SelectInput from "./SelectInput";
 
-const CreateSelect = ({ defaultValues = {} }) => {
+const CreateSelect = ({ type, setType, typeDetails, company }) => {
     const { t } = useTranslation();
-    const [type, setType] = useState("timers");
 
     const companyOptions = [
         { val: "hunter", text: "Hunter" },
@@ -80,10 +78,6 @@ const CreateSelect = ({ defaultValues = {} }) => {
         setType(newType);
     }
 
-    useEffect(() => {
-        defaultValues.type && setType(defaultValues.type);
-    }, [defaultValues]);
-
     return (
         <>
             <div className="form-item">
@@ -92,9 +86,9 @@ const CreateSelect = ({ defaultValues = {} }) => {
                 </label>
 
                 <SelectInput
-                    key={defaultValues.company || "company"}
+                    key={company || "company"}
                     name="company"
-                    defaultValue={defaultValues.company}
+                    defaultValue={company}
                     options={companyOptions}
                 />
             </div>
@@ -116,9 +110,9 @@ const CreateSelect = ({ defaultValues = {} }) => {
             {typeDetailsOptions[type] && (
                 <div className="form-item">
                     <SelectInput
-                        key={defaultValues.typeDetails || "typeDetails"}
+                        key={typeDetails || "typeDetails"}
                         name="typeDetails"
-                        defaultValue={defaultValues.typeDetails}
+                        defaultValue={typeDetails}
                         options={typeDetailsOptions[type]}
                     />
                 </div>

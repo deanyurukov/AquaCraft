@@ -137,7 +137,76 @@
             "of": "of"
         },
         "view": "View product",
-        "buy": "Buy"
+        "buy": "Buy",
+        "specs": {
+            "timers": [
+                "Control zones",
+                "Number of start times",
+                "Connectivity"
+            ],
+            "sprinklers": [
+                "Spray pattern",
+                "Throw range",
+                "Flow rate"
+            ],
+            "valves": [
+                "Connection size",
+                "Working pressure",
+                "Maximum flow"
+            ],
+            "drip": [
+                "Emitter flow rate",
+                "Emitter spacing",
+                "Operating pressure"
+            ],
+            "bundles": [
+                "Coverage area",
+                "Included components",
+                "Installation level"
+            ],
+            "exclusive": [
+                "Key technology",
+                "System compatibility",
+                "Warranty (years)"
+            ],
+            "parts": [
+                "Fitting size",
+                "Material",
+                "Compatible systems"
+            ],
+            "options": {
+                "connectivity": [
+                    "Wired",
+                    "Wi-Fi",
+                    "Bluetooth",
+                    "Wi-Fi & Bluetooth"
+                ],
+                "sprayPattern": [
+                    "Circular",
+                    "Rectangular",
+                    "Adjustable"
+                ],
+                "connectionSize": [
+                    "1/2 inch",
+                    "3/4 inch",
+                    "1 inch",
+                    "1 1/2 inches",
+                    "2 inches"
+                ],
+                "installationLevel": [
+                    "Beginner",
+                    "Intermediate",
+                    "Advanced"
+                ],
+                "material": [
+                    "PVC",
+                    "Polypropylene (PP)",
+                    "Polyethylene (PE)",
+                    "Brass",
+                    "Stainless steel"
+                ]
+            }
+        }
     },
     "details": {
         "inStock": "in stock",

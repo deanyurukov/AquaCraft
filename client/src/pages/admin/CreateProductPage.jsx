@@ -19,22 +19,24 @@ const CreateProductPage = () => {
         const productToAdd = Object.fromEntries(formData);
 
         productToAdd.supportedMethods = formData.getAll("supportedMethods");
+        console.log(formData);
+        console.log(productToAdd);
 
-        const [data, error] = await productsService.addOne(productToAdd);
+        // const [data, error] = await productsService.addOne(productToAdd);
 
-        if (error) {
-            getErrorAndDisplay(error);
-            setLoading(false);
-            return;
-        }
+        // if (error) {
+        //     getErrorAndDisplay(error);
+        //     setLoading(false);
+        //     return;
+        // }
 
-        setProducts(prev => {
-            prev.push(data.data);
-            return [...prev];
-        });
+        // setProducts(prev => {
+        //     prev.push(data.data);
+        //     return [...prev];
+        // });
 
-        getErrorAndDisplay(data.message);
-        navigate("/products");
+        // getErrorAndDisplay(data.message);
+        // navigate("/products");
         setLoading(false);
     }
 
