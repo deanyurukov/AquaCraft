@@ -3,12 +3,21 @@ import SelectInput from "./SelectInput";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import { changeImage } from "../services/helpers.js";
 import Pagination from "../components/Pagination";
-import { productSpecIcons } from "../data/specs-data.js";
+import { productSpecIcons, productSpecsData } from "../data/specs-data.js";
 
 const ProductCard = ({ product }) => {
     const { t } = useTranslation();
     const { user, likeProduct, unlikeProduct, addToCart } = useOutletContext();
     const navigate = useNavigate();
+
+    const getSpecValue = (spec, value) => {
+        if (spec.options) {
+            const option = spec.options.find(option => option.val === value);
+            return option ? t(option.text) : value;
+        }
+
+        return value;
+    };
 
     return (
         <div className="product" onClick={() => navigate(`/products/${product._id}/details`)}>
@@ -42,12 +51,19 @@ const ProductCard = ({ product }) => {
 
                 <div className="specs">
                     {
-                        Array(product?.specs)?.map((el, i) => (
-                            <div key={el} className="spec">
-                                <i className={productSpecIcons[product.type][i]}></i>
-                                <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
-                            </div>
-                        ))
+                        product?.specs?.map((spec, i) => {
+                            const config = productSpecsData[product.type].find(
+                                item => item.name === spec.name
+                            );
+
+                            return (
+                                <div key={spec.name} className="spec">
+                                    <i className={productSpecIcons[product.type][i]}></i>
+                                    <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
+                                    <p>{getSpecValue(config, spec.value)}</p>
+                                </div>
+                            );
+                        })
                     }
                 </div>
 
