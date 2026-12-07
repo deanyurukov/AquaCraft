@@ -26,8 +26,8 @@ export const productSpecsData = {
                 { val: "adjustable", text: "products.specs.options.sprayPattern.2" }
             ]
         },
-        { name: "throwRange", key: "products.specs.sprinklers.1", type: "number" },
-        { name: "flowRate", key: "products.specs.sprinklers.2", type: "number" }
+        { name: "throwRange", key: "products.specs.sprinklers.1", type: "number", unit: "m" },
+        { name: "flowRate", key: "products.specs.sprinklers.2", type: "number", unit: "m³/h" }
     ],
 
     valves: [
@@ -43,18 +43,18 @@ export const productSpecsData = {
                 { val: "2", text: "products.specs.options.connectionSize.4" }
             ]
         },
-        { name: "workingPressure", key: "products.specs.valves.1", type: "number" },
-        { name: "maximumFlow", key: "products.specs.valves.2", type: "number" }
+        { name: "workingPressure", key: "products.specs.valves.1", type: "number", unit: "products.specs.units.bar" },
+        { name: "maximumFlow", key: "products.specs.valves.2", type: "number", unit: "m³/h" }
     ],
 
     drip: [
-        { name: "emitterFlow", key: "products.specs.drip.0", type: "number" },
-        { name: "emitterSpacing", key: "products.specs.drip.1", type: "number" },
-        { name: "operatingPressure", key: "products.specs.drip.2", type: "number" }
+        { name: "emitterFlow", key: "products.specs.drip.0", type: "number", unit: "l/h" },
+        { name: "emitterSpacing", key: "products.specs.drip.1", type: "number", unit: "cm" },
+        { name: "operatingPressure", key: "products.specs.drip.2", type: "number", unit: "bar" }
     ],
 
     bundles: [
-        { name: "coverageArea", key: "products.specs.bundles.0", type: "number" },
+        { name: "coverageArea", key: "products.specs.bundles.0", type: "number", unit: "m²" },
         { name: "includedComponents", key: "products.specs.bundles.1", type: "text" },
         {
             name: "installationLevel",
@@ -71,7 +71,7 @@ export const productSpecsData = {
     exclusive: [
         { name: "keyTechnology", key: "products.specs.exclusive.0", type: "text" },
         { name: "systemCompatibility", key: "products.specs.exclusive.1", type: "text" },
-        { name: "warranty", key: "products.specs.exclusive.2", type: "number" }
+        { name: "warranty", key: "products.specs.exclusive.2", type: "number", unit: "products.specs.units.years" }
     ],
 
     parts: [

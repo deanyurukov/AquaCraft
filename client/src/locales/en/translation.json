@@ -205,6 +205,10 @@
                     "Brass",
                     "Stainless steel"
                 ]
+            },
+            "units": {
+                "years": "years",
+                "bar": "bar"
             }
         }
     },

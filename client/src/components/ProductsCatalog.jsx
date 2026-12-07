@@ -51,17 +51,22 @@ const ProductCard = ({ product }) => {
 
                 <div className="specs">
                     {
-                        product?.specs?.map((spec, i) => {
+                        product.specs &&
+                        product.specs.map((spec, i) => {
                             const config = productSpecsData[product.type].find(
                                 item => item.name === spec.name
                             );
 
                             return (
-                                <div key={spec.name} className="spec">
-                                    <i className={productSpecIcons[product.type][i]}></i>
-                                    <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
-                                    <p>{getSpecValue(config, spec.value)}</p>
-                                </div>
+                                <>
+                                    <div key={spec.name} className="spec">
+                                        <i className={productSpecIcons[product.type][i]}></i>
+                                        <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
+                                        <p>{getSpecValue(config, spec.value)} {config.unit && ` ${config.unit.startsWith("products.") ? t(config.unit) : config.unit}`}</p>
+                                    </div>
+                                
+                                    { i !== product.specs.length - 1 && <hr /> }
+                                </>
                             );
                         })
                     }
