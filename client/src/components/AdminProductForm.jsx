@@ -29,7 +29,7 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                 <form onSubmit={onSubmit}>
                     <Input label={`${t("admin.create.name")}*`} name={"title"} value={product.title} />
                     <CreateImage defaultValues={product.images || []} />
-                    <Input label={`${t("admin.create.price")}*`} name={"price"} value={product.price} />
+                    <Input label={`${t("admin.create.price")}*`} name={"price"} type={"number"} min={0} value={product.price} />
                     <Input label={`${t("admin.create.inStock")}*`} name={"inStock"} type={"number"} min={0} value={product.inStock} />
 
                     <CreateSelect type={type} setType={setType} typeDetails={product.typeDetails} company={product.company} />
