@@ -35,8 +35,12 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                     <CreateSelect type={type} setType={setType} typeDetails={product.typeDetails} company={product.company} />
 
                     {
-                        productSpecsData[type].map(spec => (
-                            spec.type === "select" ? (
+                        productSpecsData[type].map(spec => {
+                            const specValue = product.specs?.find(
+                                item => item.name === spec.name
+                            )?.value ?? "";
+
+                            return spec.type === "select" ? (
                                 <div className="form-item" key={spec.name}>
                                     <label htmlFor={`specs.${spec.name}`}>{t(spec.key)}</label>
                                     <SelectInput
@@ -45,7 +49,7 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                                             ...option,
                                             text: t(option.text)
                                         }))}
-                                        defaultValue={product.specs?.[spec.name] ?? ""}
+                                        defaultValue={specValue}
                                     />
                                 </div>
                             ) : (
@@ -55,10 +59,10 @@ const AdminProductForm = ({ method, onSubmit, loading, product = {} }) => {
                                     name={`specs.${spec.name}`}
                                     type={spec.type}
                                     min={spec.type === "number" ? 0 : null}
-                                    value={product.specs?.[spec.name] ?? ""}
+                                    value={specValue}
                                 />
-                            )
-                        ))
+                            );
+                        })
                     }
 
                     <div className="form-item supported-methods">

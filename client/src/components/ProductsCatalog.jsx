@@ -3,6 +3,7 @@ import SelectInput from "./SelectInput";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import { changeImage } from "../services/helpers.js";
 import Pagination from "../components/Pagination";
+import { productSpecIcons } from "../data/specs-data.js";
 
 const ProductCard = ({ product }) => {
     const { t } = useTranslation();
@@ -38,6 +39,18 @@ const ProductCard = ({ product }) => {
 
                 <h5>{product.title}</h5>
                 <p className="desc">{product.description}</p>
+
+                <div className="specs">
+                    {
+                        Array(product?.specs)?.map((el, i) => (
+                            <div key={el} className="spec">
+                                <i className={productSpecIcons[product.type][i]}></i>
+                                <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
+                            </div>
+                        ))
+                    }
+                </div>
+
                 <p className="price">€{(product.price).toFixed(2)}</p>
 
                 <div className="buttons">

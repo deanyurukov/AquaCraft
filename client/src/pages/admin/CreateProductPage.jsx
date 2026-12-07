@@ -20,11 +20,15 @@ const CreateProductPage = () => {
 
         productToAdd.supportedMethods = formData.getAll("supportedMethods");
 
-        productToAdd.specs = {};
+        productToAdd.specs = [];
 
         for (const [key, value] of Object.entries(productToAdd)) {
             if (key.startsWith("specs.")) {
-                productToAdd.specs[key.split(".")[1]] = value;
+                productToAdd.specs.push({
+                    name: key.split(".")[1],
+                    value
+                });
+
                 delete productToAdd[key];
             }
         }

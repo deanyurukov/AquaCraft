@@ -102,3 +102,41 @@ export const productSpecsData = {
         { name: "compatibleSystems", key: "products.specs.parts.2", type: "text" }
     ]
 };
+
+export const productSpecIcons = {
+    timers: [
+        "fa-solid fa-table-cells-large", // controlZones
+        "fa-solid fa-clock",             // startTimes
+        "fa-solid fa-wifi"               // connectivity
+    ],
+    sprinklers: [
+        "fa-solid fa-shower",            // sprayPattern
+        "fa-solid fa-arrows-left-right", // throwRange
+        "fa-solid fa-water"              // flowRate
+    ],
+    valves: [
+        "fa-solid fa-plug",              // connectionSize
+        "fa-solid fa-gauge",             // workingPressure
+        "fa-solid fa-faucet-drip"        // maximumFlow
+    ],
+    drip: [
+        "fa-solid fa-droplet",           // emitterFlow
+        "fa-solid fa-ruler-horizontal",  // emitterSpacing
+        "fa-solid fa-gauge-high"         // operatingPressure
+    ],
+    bundles: [
+        "fa-solid fa-vector-square",     // coverageArea
+        "fa-solid fa-box-open",          // includedComponents
+        "fa-solid fa-screwdriver-wrench" // installationLevel
+    ],
+    exclusive: [
+        "fa-solid fa-microchip",         // keyTechnology
+        "fa-solid fa-puzzle-piece",      // systemCompatibility
+        "fa-solid fa-shield-halved"      // warranty
+    ],
+    parts: [
+        "fa-solid fa-ruler-combined",    // fittingSize
+        "fa-solid fa-layer-group",       // material
+        "fa-solid fa-link"               // compatibleSystems
+    ]
+};
