@@ -87,7 +87,7 @@ const MainLayout = () => {
             getErrorAndDisplay(error);
             return;
         }
-        
+
         setUser(prev => {
             prev.productsInCart.push({ quantity: 1, product: id });
             return { ...prev };

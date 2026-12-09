@@ -68,7 +68,7 @@ const CartPage = () => {
                                 <h3>{t("cart.total")}:</h3>
                                 <p>€{totalPrice.toFixed(2)}</p>
                             </div>
-                            <Link className="form-submit" to="/checkout">{t("cart.checkout")}</Link>
+                            <Link className="link primary" to="/checkout">{t("cart.checkout")}</Link>
                         </div>
                     </div>
             }
