@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import SelectInput from "./SelectInput";
-import { Link, useNavigate, useOutletContext } from "react-router-dom";
+import { Link, useNavigate, useOutletContext, useSearchParams } from "react-router-dom";
 import { changeImage } from "../services/helpers.js";
 import Pagination from "../components/Pagination";
 import { productSpecIcons, productSpecsData } from "../data/specs-data.js";
@@ -88,9 +88,12 @@ const ProductCard = ({ product }) => {
 
 const ProductsCatalog = () => {
     const { t } = useTranslation();
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
     const { products, setProducts } = useOutletContext();
     const [displayProducts, setDisplayProducts] = useState([]);
     const [search, setSearch] = useState("");
+    const [sortBy, setSortBy] = useState("created_at");
 
     const sortOptions = [
         { val: "created_at", text: t("products.sort-by.latest") },
@@ -100,15 +103,56 @@ const ProductsCatalog = () => {
         { val: "price_desc", text: `${t("products.sort-by.price-desc")} ⬇️` }
     ];
 
+    const updateURL = () => {
+        const params = new URLSearchParams();
+
+        if (sortBy !== "created_at") params.set('sortBy', sortBy);
+        if (search !== "") params.set('search', search);
+
+        navigate(`/products?${params.toString()}`);
+    };
+
+    useEffect(() => {
+        const filter = Object.fromEntries(searchParams);
+
+        if (filter.search) {
+            setSearch(filter.search);
+        }
+    }, [searchParams, products]);
+
     useEffect(() => {
         let temp = [...products];
 
         if (search !== "") {
-            temp = temp.filter(product => product.title.includes(search));
+            temp = temp.filter(product => product.title.toLowerCase().includes(search));
+        }
+
+        if (sortBy === "price_asc") {
+            temp.sort((a, b) => a.price - b.price);
+        }
+
+        if (sortBy === "price_desc") {
+            temp.sort((a, b) => b.price - a.price);
+        }
+
+        if (sortBy === "name_asc") {
+            temp.sort((a, b) => a.title.localeCompare(b.title));
+        }
+
+        if (sortBy === "name_desc") {
+            temp.sort((a, b) => b.title.localeCompare(a.title));
+        }
+
+        if (sortBy === "created_at") {
+            temp.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
         }
 
         setDisplayProducts(temp);
-    }, [search, products]);
+    }, [search, sortBy, products]);
+
+    useEffect(() => {
+        updateURL();
+    }, [displayProducts]);
 
     return (
         <div className="products-wrapper">
@@ -118,31 +162,31 @@ const ProductsCatalog = () => {
                     <input value={search} onChange={(e) => setSearch((e.target.value).trim())} type="text" name="search" id="search" placeholder={`${t("admin.editAll.search")}...`} />
                 </span>
 
-                <SelectInput options={sortOptions} />
+                <SelectInput options={sortOptions} onChange={(e) => setSortBy(e.target.value)} />
             </div>
 
             <hr />
 
             {
                 displayProducts.length === 0 ? <p className="empty">{t("products.empty")}</p> :
-                <>
-                    <div className="stats">
-                        <h4><strong>{displayProducts.length}</strong> {t("products.title").toLowerCase()}</h4>
-                        <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
-                    </div>
+                    <>
+                        <div className="stats">
+                            <h4><strong>{displayProducts.length}</strong> {t("products.title").toLowerCase()}</h4>
+                            <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
+                        </div>
 
-                    <hr></hr>
+                        <hr></hr>
 
-                    <div className="products">
-                        {
-                            displayProducts.map((el, i) => (
-                                <ProductCard key={i} product={el} />
-                            ))
-                        }
-                    </div>
+                        <div className="products">
+                            {
+                                displayProducts.map((el, i) => (
+                                    <ProductCard key={i} product={el} />
+                                ))
+                            }
+                        </div>
 
-                    <Pagination />
-                </>
+                        <Pagination />
+                    </>
             }
         </div>
     );
