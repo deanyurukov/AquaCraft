@@ -165,6 +165,12 @@ div.form-item {
     }
 }
 
+input,
+textarea,
+select {
+    font-family: var(--font-poppins);
+}
+
 input.item,
 textarea.item,
 select.item,
@@ -179,7 +185,6 @@ label.item.method {
     resize: none;
     scrollbar-width: thin;
     scrollbar-color: var(--color-primary) transparent;
-    font-family: var(--font-poppins);
 
     @media (width <=800px) {
         width: 100%;

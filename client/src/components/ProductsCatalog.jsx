@@ -4,6 +4,7 @@ import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import { changeImage } from "../services/helpers.js";
 import Pagination from "../components/Pagination";
 import { productSpecIcons, productSpecsData } from "../data/specs-data.js";
+import { useEffect, useState } from "react";
 
 const ProductCard = ({ product }) => {
     const { t } = useTranslation();
@@ -64,8 +65,8 @@ const ProductCard = ({ product }) => {
                                         <h5>{t(`products.specs.${product.type}.${i}`)}</h5>
                                         <p>{getSpecValue(config, spec.value)} {config.unit && ` ${config.unit.startsWith("products.") ? t(config.unit) : config.unit}`}</p>
                                     </div>
-                                
-                                    { i !== product.specs.length - 1 && <hr /> }
+
+                                    {i !== product.specs.length - 1 && <hr />}
                                 </>
                             );
                         })
@@ -85,8 +86,11 @@ const ProductCard = ({ product }) => {
     );
 }
 
-const ProductsCatalog = ({ products }) => {
+const ProductsCatalog = () => {
     const { t } = useTranslation();
+    const { products, setProducts } = useOutletContext();
+    const [displayProducts, setDisplayProducts] = useState([]);
+    const [search, setSearch] = useState("");
 
     const sortOptions = [
         { val: "created_at", text: t("products.sort-by.latest") },
@@ -96,12 +100,22 @@ const ProductsCatalog = ({ products }) => {
         { val: "price_desc", text: `${t("products.sort-by.price-desc")} ⬇️` }
     ];
 
+    useEffect(() => {
+        let temp = [...products];
+
+        if (search !== "") {
+            temp = temp.filter(product => product.title.includes(search));
+        }
+
+        setDisplayProducts(temp);
+    }, [search, products]);
+
     return (
         <div className="products-wrapper">
             <div className="search">
                 <span>
                     <i className="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" name="search" id="search" placeholder={`${t("admin.editAll.search")}...`} />
+                    <input value={search} onChange={(e) => setSearch((e.target.value).trim())} type="text" name="search" id="search" placeholder={`${t("admin.editAll.search")}...`} />
                 </span>
 
                 <SelectInput options={sortOptions} />
@@ -109,22 +123,27 @@ const ProductsCatalog = ({ products }) => {
 
             <hr />
 
-            <div className="stats">
-                <h4><strong>7</strong> {t("products.title").toLowerCase()}</h4>
-                <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
-            </div>
+            {
+                displayProducts.length === 0 ? <p className="empty">{t("products.empty")}</p> :
+                <>
+                    <div className="stats">
+                        <h4><strong>{displayProducts.length}</strong> {t("products.title").toLowerCase()}</h4>
+                        <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
+                    </div>
 
-            <hr></hr>
+                    <hr></hr>
 
-            <div className="products">
-                {
-                    products.map((el, i) => (
-                        <ProductCard key={i} product={el} />
-                    ))
-                }
-            </div>
+                    <div className="products">
+                        {
+                            displayProducts.map((el, i) => (
+                                <ProductCard key={i} product={el} />
+                            ))
+                        }
+                    </div>
 
-            <Pagination />
+                    <Pagination />
+                </>
+            }
         </div>
     );
 }
