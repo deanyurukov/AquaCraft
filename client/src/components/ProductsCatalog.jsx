@@ -94,6 +94,8 @@ const ProductsCatalog = () => {
     const [displayProducts, setDisplayProducts] = useState([]);
     const [search, setSearch] = useState("");
     const [sortBy, setSortBy] = useState("created_at");
+    const [currentPage, setCurrentPage] = useState(1);
+    const [productsPerPage, setProductsPerPage] = useState(6);
 
     const sortOptions = [
         { val: "created_at", text: t("products.sort-by.latest") },
@@ -106,8 +108,15 @@ const ProductsCatalog = () => {
     const updateURL = () => {
         const params = new URLSearchParams();
 
+        const maximumPages = Math.ceil(displayProducts.length / productsPerPage);
+
+        if (Number(currentPage) > maximumPages || Number(currentPage) <= 0) {
+            setCurrentPage(1);
+        }
+
         if (sortBy !== "created_at") params.set('sortBy', sortBy);
         if (search !== "") params.set('search', search);
+        if (currentPage !== 1) params.set('page', currentPage);
 
         navigate(`/products?${params.toString()}`);
     };
@@ -115,8 +124,25 @@ const ProductsCatalog = () => {
     useEffect(() => {
         const filter = Object.fromEntries(searchParams);
 
+        if (filter.page) {
+            const maximumPages = Math.ceil(products.length / productsPerPage);
+
+            if (products.length > 0) {
+                if (Number(filter.page) > maximumPages || Number(filter.page) <= 0) {
+                    setCurrentPage(1);
+                }
+                else {
+                    setCurrentPage(Number(filter.page));
+                }
+            }
+        }
+
         if (filter.search) {
             setSearch(filter.search);
+        }
+
+        if (filter.sortBy) {
+            setSortBy(filter.sortBy);
         }
     }, [searchParams, products]);
 
@@ -148,11 +174,19 @@ const ProductsCatalog = () => {
         }
 
         setDisplayProducts(temp);
-    }, [search, sortBy, products]);
+    }, [search, sortBy, currentPage, products]);
 
     useEffect(() => {
         updateURL();
-    }, [displayProducts]);
+    }, [displayProducts, currentPage]);
+
+    const paginate = (pageNumber) => {
+        setCurrentPage(pageNumber);
+    };
+
+    const indexLastProduct = currentPage * productsPerPage;
+    const indexFirstProduct = indexLastProduct - productsPerPage;
+    const currentProducts = displayProducts.slice(indexFirstProduct, indexLastProduct);
 
     return (
         <div className="products-wrapper">
@@ -162,30 +196,30 @@ const ProductsCatalog = () => {
                     <input value={search} onChange={(e) => setSearch((e.target.value).trim())} type="text" name="search" id="search" placeholder={`${t("admin.editAll.search")}...`} />
                 </span>
 
-                <SelectInput options={sortOptions} onChange={(e) => setSortBy(e.target.value)} />
+                <SelectInput value={sortBy} options={sortOptions} onChange={(e) => setSortBy(e.target.value)} />
             </div>
 
             <hr />
 
             {
-                displayProducts.length === 0 ? <p className="empty">{t("products.empty")}</p> :
+                currentProducts.length === 0 ? <p className="empty">{t("products.empty")}</p> :
                     <>
                         <div className="stats">
                             <h4><strong>{displayProducts.length}</strong> {t("products.title").toLowerCase()}</h4>
-                            <p>{t("products.stats.page")} 1 {t("products.stats.of")} 2</p>
+                            <p>{t("products.stats.page")} {currentPage} {t("products.stats.of")} {Math.ceil(displayProducts.length / productsPerPage)}</p>
                         </div>
 
                         <hr></hr>
 
                         <div className="products">
                             {
-                                displayProducts.map((el, i) => (
-                                    <ProductCard key={i} product={el} />
+                                currentProducts.map((el, i) => (
+                                    <ProductCard key={el.title} product={el} />
                                 ))
                             }
                         </div>
 
-                        <Pagination />
+                        <Pagination totalProducts={displayProducts.length} productsPerPage={productsPerPage} paginate={paginate} currentPage={currentPage} />
                     </>
             }
         </div>
