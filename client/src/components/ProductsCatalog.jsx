@@ -52,8 +52,7 @@ const ProductCard = ({ product }) => {
 
                 <div className="specs">
                     {
-                        product.specs &&
-                        product.specs.map((spec, i) => {
+                        product.specs?.map((spec, i) => {
                             const config = productSpecsData[product.type].find(
                                 item => item.name === spec.name
                             );
@@ -90,12 +89,12 @@ const ProductsCatalog = () => {
     const { t } = useTranslation();
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
-    const { products, setProducts } = useOutletContext();
-    const [displayProducts, setDisplayProducts] = useState([]);
-    const [search, setSearch] = useState("");
-    const [sortBy, setSortBy] = useState("created_at");
-    const [currentPage, setCurrentPage] = useState(1);
-    const [productsPerPage, setProductsPerPage] = useState(6);
+    const { products } = useOutletContext();
+    const [displayProducts, setDisplayProducts] = useState(products);
+    const [search, setSearch] = useState(() => searchParams.get("search") || "");
+    const [sortBy, setSortBy] = useState(() => searchParams.get("sortBy") || "created_at");
+    const [currentPage, setCurrentPage] = useState(() => Number(searchParams.get("page")) || 1);
+    const productsPerPage = 6;
 
     const sortOptions = [
         { val: "created_at", text: t("products.sort-by.latest") },
@@ -118,33 +117,8 @@ const ProductsCatalog = () => {
         if (search !== "") params.set('search', search);
         if (currentPage !== 1) params.set('page', currentPage);
 
-        navigate(`/products?${params.toString()}`);
+        navigate(`/products?${params.toString()}`, { replace: true });
     };
-
-    useEffect(() => {
-        const filter = Object.fromEntries(searchParams);
-
-        if (filter.page) {
-            const maximumPages = Math.ceil(products.length / productsPerPage);
-
-            if (products.length > 0) {
-                if (Number(filter.page) > maximumPages || Number(filter.page) <= 0) {
-                    setCurrentPage(1);
-                }
-                else {
-                    setCurrentPage(Number(filter.page));
-                }
-            }
-        }
-
-        if (filter.search) {
-            setSearch(filter.search);
-        }
-
-        if (filter.sortBy) {
-            setSortBy(filter.sortBy);
-        }
-    }, [searchParams, products]);
 
     useEffect(() => {
         let temp = [...products];
@@ -174,7 +148,7 @@ const ProductsCatalog = () => {
         }
 
         setDisplayProducts(temp);
-    }, [search, sortBy, currentPage, products]);
+    }, [search, sortBy, products]);
 
     useEffect(() => {
         updateURL();
