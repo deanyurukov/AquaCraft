@@ -85,8 +85,8 @@
             line-clamp: 3;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
-            line-height: 24px;
-            max-height: calc(3 * 24px);
+            line-height: 1.5rem;
+            max-height: calc(3 * 1.5rem);
 
             @media (width <=700px) {
                 font-size: 1.1rem;
