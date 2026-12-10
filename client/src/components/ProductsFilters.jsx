@@ -1,8 +1,19 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const Filter = ({ el }) => {
+const Filter = ({ el, filters, setFilters }) => {
     const [isOpen, setIsOpen] = useState(true);
+
+    function handleChange(clickedValue) {
+        setFilters(prev => {
+            const selected = prev[el.name];
+            const updated = selected.includes(clickedValue)
+                ? selected.filter(value => value !== clickedValue)
+                : [...selected, clickedValue];
+
+            return { ...prev, [el.name]: updated };
+        });
+    }
 
     return (
         <div className="filter-item">
@@ -18,6 +29,8 @@ const Filter = ({ el }) => {
                     <input
                         type="checkbox"
                         value={option.value}
+                        onChange={() => handleChange(option.value)}
+                        checked={filters[el.name].includes(option.value)}
                     />
 
                     <span>{option.label}</span>
@@ -27,9 +40,9 @@ const Filter = ({ el }) => {
     );
 }
 
-const ProductsFilters = () => {
+const ProductsFilters = ({ filters, setFilters }) => {
     const { t } = useTranslation();
-    const filters = [
+    const filterTitles = [
         {
             title: t("products.filters.productType.title"),
             name: "type",
@@ -72,17 +85,27 @@ const ProductsFilters = () => {
             ]
         }
     ];
+    const filterCount = Object.values(filters).reduce((total, values) => total + values.length, 0);
+
+    function resetFilters() {
+        setFilters({
+            type: [],
+            irrigationMethods: [],
+            company: [],
+            availability: []
+        });
+    }
 
     return (
         <div className="filters">
             <div className="titlebar">
                 <h3>{t("products.filters.title")}</h3>
-                <button>{t("products.filters.reset")}</button>
+                {filterCount > 0 && <button onClick={resetFilters}>{t("products.filters.reset")}</button>}
             </div>
 
             {
-                filters.map((el, i) => (
-                    <Filter key={i} el={el} />
+                filterTitles.map((el, i) => (
+                    <Filter key={i} el={el} filters={filters} setFilters={setFilters} />
                 ))
             }
         </div>
