@@ -18,7 +18,7 @@ const ProductsPage = () => {
 
             <div className="content">
                 <ProductsFilters filters={filters} setFilters={setFilters} />
-                <ProductsCatalog />
+                <ProductsCatalog filters={filters} />
             </div>
         </div>
     );

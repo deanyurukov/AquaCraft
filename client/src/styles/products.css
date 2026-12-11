@@ -271,7 +271,7 @@
                             color: var(--color-gray);
                             font-size: 1.1rem;
                             line-height: 1.5rem;
-                            max-height: calc(2 * 1.5rem);
+                            height: calc(2 * 1.5rem);
                             line-clamp: 2;
                             -webkit-line-clamp: 2;
                         }
@@ -281,7 +281,7 @@
                             font-size: 0.85rem;
                             font-weight: 300;
                             line-height: 1.5rem;
-                            max-height: calc(3 * 1.5rem);
+                            height: calc(3 * 1.5rem);
                             line-clamp: 3;
                             -webkit-line-clamp: 3;
                         }

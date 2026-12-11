@@ -85,7 +85,7 @@ const ProductCard = ({ product }) => {
     );
 }
 
-const ProductsCatalog = () => {
+const ProductsCatalog = ({ filters }) => {
     const { t } = useTranslation();
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
@@ -127,6 +127,34 @@ const ProductsCatalog = () => {
             temp = temp.filter(product => product.title.toLowerCase().includes(search));
         }
 
+        if (filters.type.length > 0) {
+            temp = temp.filter(product =>
+                filters.type.includes(product.type)
+            );
+        }
+
+        if (filters.irrigationMethods.length > 0) {
+            temp = temp.filter(product =>
+                product.supportedMethods?.some(method =>
+                    filters.irrigationMethods.includes(method)
+                )
+            );
+        }
+
+        if (filters.company.length > 0) {
+            temp = temp.filter(product =>
+                filters.company.includes(product.company)
+            );
+        }
+
+        if (filters.availability.length > 0) {
+            temp = temp.filter(product =>
+                filters.availability.includes(
+                    product.inStock > 0 ? "inStock" : "outOfStock"
+                )
+            );
+        }
+
         if (sortBy === "price_asc") {
             temp.sort((a, b) => a.price - b.price);
         }
@@ -148,7 +176,7 @@ const ProductsCatalog = () => {
         }
 
         setDisplayProducts(temp);
-    }, [search, sortBy, products]);
+    }, [search, sortBy, filters, products]);
 
     useEffect(() => {
         updateURL();
