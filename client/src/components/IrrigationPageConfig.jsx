@@ -204,7 +204,7 @@ const IrrigationPageConfig = ({ methodName }) => {
                         }
                     </article>
 
-                    <Link className='primary link' to="/products">{t("common.viewProducts")}</Link>
+                    <Link className='primary link' to={`/products?irrigationMethods=${methodName}`}>{t("common.viewProducts")}</Link>
                 </section>
 
                 <section id="steps" className="page-section">

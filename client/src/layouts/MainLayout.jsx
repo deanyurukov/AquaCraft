@@ -102,6 +102,8 @@ const MainLayout = () => {
     }, []);
 
     useEffect(() => {
+        if (location.pathname.startsWith("/products") && !location.pathname.endsWith("/details")) return;
+
         window.scrollTo(0, 0);
     }, [location]);
 
