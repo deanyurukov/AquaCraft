@@ -117,6 +117,12 @@ const ProductsCatalog = ({ filters }) => {
         if (search !== "") params.set('search', search);
         if (currentPage !== 1) params.set('page', currentPage);
 
+        Object.entries(filters).forEach(([key, values]) => {
+            if (values.length > 0) {
+                params.set(key, values.join(","));
+            }
+        });
+
         navigate(`/products?${params.toString()}`, { replace: true });
     };
 
