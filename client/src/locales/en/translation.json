@@ -95,6 +95,8 @@
         "filters": {
             "title": "Filters",
             "reset": "Reset",
+            "empty": "Narrow down the catalogue",
+            "activeFilters": "active filter(s)",
             "productType": {
                 "title": "Product type",
                 "timers": "Timers",

@@ -98,6 +98,22 @@ const ProductsFilters = ({ filters, setFilters }) => {
 
     return (
         <div className="filters">
+            <div className="responsive-bar">
+                <div>
+                    <span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+                    </span>
+
+                    <p>
+                        {filterCount > 0
+                            ? <>{filterCount} {t("products.filters.activeFilters")}</>
+                            : t("products.filters.empty")}
+                    </p>                
+                </div>
+
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"></path></svg>
+            </div>
+
             <div className="titlebar">
                 <h3>{t("products.filters.title")}</h3>
                 {filterCount > 0 && <button onClick={resetFilters}>{t("products.filters.reset")}</button>}
