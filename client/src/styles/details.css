@@ -93,7 +93,14 @@
 
                 h3 {
                     font-weight: 400;
-                    font-size: 1.9rem;
+                    font-size: 1.55rem;
+                    overflow: hidden;
+                    display: -webkit-box;
+                    line-clamp: 3;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    line-height: 1.65rem;
+                    max-height: calc(3 * 1.65rem);
                 }
 
                 i {
@@ -108,20 +115,21 @@
 
                 h4,
                 p {
-                    font-size: 1.6rem;
                     margin-top: 0.4rem;
                 }
 
                 h4 {
                     color: #9F9F9F;
                     font-weight: 400;
+                    font-size: 1.4rem;
                 }
 
                 p {
                     text-transform: uppercase;
                     color: var(--color-primary);
                     font-weight: 600;
-                    font-size: 1.5rem;
+                    font-size: 1.3rem;
+                    text-align: right;
 
                     &.no-stock {
                         color: #dc3545;
@@ -141,7 +149,7 @@
 
             p {
                 max-width: 80%;
-                font-size: 1.25rem;
+                font-size: 1.15rem;
                 white-space: pre-wrap;
 
                 @media (width <=830px) {
@@ -150,7 +158,8 @@
             }
 
             &>a {
-                margin-top: 0.5rem;
+                margin-top: 0.75rem;
+                padding: 0.4rem 1.5rem;
             }
         }
     }

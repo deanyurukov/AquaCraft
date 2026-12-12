@@ -62,6 +62,7 @@ const DetailsPage = () => {
                     </div>
                     <div>
                         <h4>€{Number(productData.price).toFixed(2)}</h4>
+                        
                         { productData?.inStock > 10 && <p>{t("details.inStock")}</p> }
                         { productData?.inStock <= 0 && <p className="no-stock">{t("details.noStock")}</p> }
                         { (productData?.inStock > 0 && productData?.inStock <= 10) && <p className="low-stock">{t("details.lowStock")}</p> }
