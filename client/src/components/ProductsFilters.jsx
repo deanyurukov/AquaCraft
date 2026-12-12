@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const Filter = ({ el, filters, setFilters }) => {
-    const [isOpen, setIsOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(() => window.innerWidth > 900);
 
     function handleChange(clickedValue) {
         setFilters(prev => {
@@ -42,6 +42,8 @@ const Filter = ({ el, filters, setFilters }) => {
 
 const ProductsFilters = ({ filters, setFilters }) => {
     const { t } = useTranslation();
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
+
     const filterTitles = [
         {
             title: t("products.filters.productType.title"),
@@ -98,7 +100,7 @@ const ProductsFilters = ({ filters, setFilters }) => {
 
     return (
         <div className="filters">
-            <div className="responsive-bar">
+            <div className={`responsive-bar ${isFilterOpen ? "open" : ""}`} onClick={() => setIsFilterOpen(prev => prev = !prev)}>
                 <div>
                     <span>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
@@ -108,22 +110,22 @@ const ProductsFilters = ({ filters, setFilters }) => {
                         {filterCount > 0
                             ? <>{filterCount} {t("products.filters.activeFilters")}</>
                             : t("products.filters.empty")}
-                    </p>                
+                    </p>
                 </div>
 
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"></path></svg>
             </div>
 
-            <div className="titlebar">
-                <h3>{t("products.filters.title")}</h3>
-                {filterCount > 0 && <button onClick={resetFilters}>{t("products.filters.reset")}</button>}
-            </div>
+            <div className={`filter-content ${isFilterOpen ? "open" : ""}`}>
+                <div className="titlebar">
+                    <h3>{t("products.filters.title")}</h3>
+                    {filterCount > 0 && <button onClick={resetFilters}>{t("products.filters.reset")}</button>}
+                </div>
 
-            {
-                filterTitles.map((el, i) => (
+                {filterTitles.map((el, i) => (
                     <Filter key={i} el={el} filters={filters} setFilters={setFilters} />
-                ))
-            }
+                ))}
+            </div>
         </div>
     );
 }

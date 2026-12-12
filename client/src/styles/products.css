@@ -27,11 +27,6 @@
         }
 
         .filters {
-            display: flex;
-            flex-direction: column;
-            gap: 0.7rem;
-            padding: 1rem 1.25rem;
-            border: 1px solid var(--color-border);
             position: sticky;
             top: 20px;
 
@@ -42,14 +37,30 @@
             .responsive-bar {
                 display: none;
                 justify-content: space-between;
+                gap: 2rem;
                 align-items: center;
+                border: 1px solid var(--color-border);
+                padding: 0.8rem 1rem;
+                cursor: pointer;
+                transition: all 0.15s linear;
+
+                &.open {
+                    border-color: var(--color-primary);
+                    background: #f1f7f0;
+
+                    &>svg {
+                        transform: rotate(180deg);
+                    }
+                }
 
                 @media (width <=900px) {
                     display: flex;
                 }
 
                 svg {
-                    fill: var(--color-primary);
+                    fill: none;
+                    stroke: var(--color-primary);
+                    stroke-width: 2px;
                 }
 
                 div {
@@ -61,80 +72,108 @@
                         display: flex;
                         align-items: center;
                         justify-content: center;
+                        background: #e8f2e6;
+                        width: 2rem;
+                        aspect-ratio: 1 / 1;
 
                         svg {
                             width: 1.5rem;
-                            aspect-ratio: 1 / 1;
                         }
                     }
+
+                    p {
+                        color: var(--color-gray);
+                        font-size: 0.95rem;
+                    }
+                }
+
+                svg {
+                    width: 1.3rem;
+                    transition: all 0.1s linear;
                 }
             }
 
-            .titlebar {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-
-                h3,
-                button {
-                    font-weight: 600;
-                }
-
-                h3 {
-                    color: var(--color-gray);
-                }
-
-                button {
-                    color: var(--color-primary);
-                    cursor: pointer;
-                    background: transparent;
-                    font-size: 1rem;
-                }
-            }
-
-            .filter-item {
+            .filter-content {
                 display: flex;
                 flex-direction: column;
                 gap: 0.7rem;
+                padding: 1rem 1.25rem;
+                border: 1px solid var(--color-border);
 
-                div {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    cursor: pointer;
-                    gap: 1rem;
+                @media (width <=900px) {
+                    display: none;
 
-                    h5 {
-                        color: var(--color-gray);
-                        font-weight: 700;
-                        font-size: 0.85rem;
-                    }
-
-                    span {
-                        color: var(--color-primary);
-                        font-size: 1.2rem;
+                    &.open {
+                        display: flex;
                     }
                 }
 
-                label {
-                    margin-top: 0.25rem;
+                .titlebar {
                     display: flex;
+                    justify-content: space-between;
                     align-items: center;
-                    gap: 0.5rem;
-                    cursor: pointer;
 
-                    input {
-                        accent-color: var(--color-primary);
-                        width: 1rem;
-                        aspect-ratio: 1 / 1;
-                        flex-shrink: 0;
+                    h3,
+                    button {
+                        font-weight: 600;
                     }
 
-                    span {
-                        font-weight: 400;
-                        font-size: 0.825rem;
-                        line-height: 1.2;
-                        color: #555b55;
+                    h3 {
+                        color: var(--color-gray);
+                    }
+
+                    button {
+                        color: var(--color-primary);
+                        cursor: pointer;
+                        background: transparent;
+                        font-size: 1rem;
+                    }
+                }
+
+                .filter-item {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.7rem;
+
+                    div {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        cursor: pointer;
+                        gap: 1rem;
+
+                        h5 {
+                            color: var(--color-gray);
+                            font-weight: 700;
+                            font-size: 0.85rem;
+                        }
+
+                        span {
+                            color: var(--color-primary);
+                            font-size: 1.2rem;
+                        }
+                    }
+
+                    label {
+                        margin-top: 0.25rem;
+                        display: flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                        cursor: pointer;
+
+                        input {
+                            accent-color: var(--color-primary);
+                            width: 1rem;
+                            aspect-ratio: 1 / 1;
+                            flex-shrink: 0;
+                        }
+
+                        span {
+                            font-weight: 400;
+                            font-size: 0.825rem;
+                            line-height: 1.2;
+                            color: #555b55;
+                        }
                     }
                 }
             }
