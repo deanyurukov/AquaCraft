@@ -91,13 +91,156 @@
     },
     "products": {
         "title": "Products",
-        "buy": "Buy",
-        "details": "Details",
         "empty": "No products match this filter yet!",
-        "products-nav": {
-            "titlebar": {
+        "filters": {
+            "title": "Filters",
+            "reset": "Reset",
+            "empty": "Narrow down the catalogue",
+            "activeFilters": "active filter(s)",
+            "productType": {
+                "title": "Product type",
+                "timers": "Timers",
+                "sprinklers": "Sprinklers",
+                "valves": "Valves",
+                "drip": "Drip irrigation",
+                "bundles": "Bundles & kits",
+                "exclusive": "Exclusive products",
+                "parts": "Parts & tools"
+            },
+            "irrigationMethod": {
+                "title": "Irrigation method",
+                "drip": "Drip irrigation",
+                "micro": "Micro irrigation",
+                "subsurface": "Subsurface irrigation",
+                "sprinkler": "Sprinkler irrigation"
+            },
+            "manufacturer": {
+                "title": "Manufacturer",
+                "hunter": "Hunter",
+                "rainBird": "Rain Bird",
+                "rainSpa": "RainSpa",
+                "irritec": "Irritec"
+            },
+            "availability": {
+                "title": "Availability",
+                "inStock": "In stock",
+                "outOfStock": "Out of stock"
+            }
+        },
+        "sort-by": {
+            "price-asc": "Price",
+            "price-desc": "Price",
+            "name-asc": "A - Z",
+            "name-desc": "Z - A",
+            "latest": "Newest"
+        },
+        "stats": {
+            "page": "Page",
+            "of": "of"
+        },
+        "view": "View product",
+        "buy": "Buy",
+        "specs": {
+            "timers": [
+                "Control zones",
+                "Number of start times",
+                "Connectivity"
+            ],
+            "sprinklers": [
+                "Spray pattern",
+                "Throw range",
+                "Flow rate"
+            ],
+            "valves": [
+                "Connection size",
+                "Working pressure",
+                "Maximum flow"
+            ],
+            "drip": [
+                "Emitter flow rate",
+                "Emitter spacing",
+                "Operating pressure"
+            ],
+            "bundles": [
+                "Coverage area",
+                "Included components",
+                "Installation level"
+            ],
+            "exclusive": [
+                "Key technology",
+                "System compatibility",
+                "Warranty (years)"
+            ],
+            "parts": [
+                "Fitting size",
+                "Material",
+                "Compatible systems"
+            ],
+            "options": {
+                "connectivity": [
+                    "Wired",
+                    "Wi-Fi",
+                    "Bluetooth",
+                    "Wi-Fi & Bluetooth"
+                ],
+                "sprayPattern": [
+                    "Circular",
+                    "Rectangular",
+                    "Adjustable"
+                ],
+                "connectionSize": [
+                    "1/2 inch",
+                    "3/4 inch",
+                    "1 inch",
+                    "1 1/2 inches",
+                    "2 inches"
+                ],
+                "installationLevel": [
+                    "Beginner",
+                    "Intermediate",
+                    "Advanced"
+                ],
+                "material": [
+                    "PVC",
+                    "Polypropylene (PP)",
+                    "Polyethylene (PE)",
+                    "Brass",
+                    "Stainless steel"
+                ]
+            },
+            "units": {
+                "years": "years",
+                "bar": "bar"
+            }
+        }
+    },
+    "details": {
+        "inStock": "in stock",
+        "noStock": "out of stock",
+        "lowStock": "low stock"
+    },
+    "admin": {
+        "title": "Admin panel",
+        "create": {
+            "title": "Create product",
+            "name": "Product Name",
+            "price": "Price",
+            "inStock": "In stock",
+            "description": "Description",
+            "image": "Images (max 4; separated by ',')",
+            "submit": "Create",
+            "supported-methods": {
+                "title": "Irrigation methods",
+                "content": [
+                    "Drip Irrigation",
+                    "Micro Irrigation",
+                    "Subsurface Irrigation",
+                    "Sprinkler Irrigation"
+                ]
+            },
+            "product-type": {
                 "type": "Type",
-                "nav-items": [
+                "types": [
                     {
                         "label": "Company",
                         "dropdown": []
@@ -166,80 +309,6 @@
                             "Drip Irrigation Accessories"
                         ]
                     }
-                ]
-            },
-            "filters": {
-                "company": "Company",
-                "hunter": "Hunter",
-                "rainBird": "Rain Bird",
-                "rainSpa": "Rain S.P.A.",
-                "irritec": "Irritec",
-                "timers": "Timers",
-                "modular": "Modular timers",
-                "wifi": "WIFI Timers",
-                "wire": "2-Wire Controllers",
-                "battery": "Battery Operated",
-                "rain": "Rain & Moisture Sensors",
-                "sprinklers": "Sprinklers",
-                "spray": "Spray heads",
-                "nozzles": "Nozzles",
-                "rotary": "Rotary nozzles",
-                "rotors": "Rotors",
-                "impact": "Impact sprinklers",
-                "hose": "Hose and Sprinklers",
-                "sprinklers_parts": "Parts & Accessories",
-                "valves": "Valves",
-                "sprinkler": "Sprinkler Valves",
-                "boxes": "Valve Boxes",
-                "valves_parts": "Parts & Accessories",
-                "drip": "Drip",
-                "root": "Root Watering Systems",
-                "zone": "Zone Control",
-                "filters": "Filters, Valves & Pressure Regulators",
-                "drippers": "Drippers, Emitters & Microsprays",
-                "transmissions": "Transmission & Blank Tubing",
-                "fittings": "Fittings, Stakes & Connectors",
-                "bundles": "Bundles & Kits",
-                "application": "Bundles by Application",
-                "exclusive": "Exclusive",
-                "manifolds": "Valve Manifolds",
-                "parts": "Parts & Tools",
-                "sprinkler_parts": "Sprinkler Parts",
-                "timers_parts": "Timer Parts",
-                "valve_parts": "Valve Parts",
-                "drip_parts": "Drip Irrigation Accessories"
-            }
-        },
-        "sort-by": {
-            "price-asc": "Price",
-            "price-desc": "Price",
-            "name-asc": "A - Z",
-            "name-desc": "Z - A",
-            "latest": "Newest"
-        }
-    },
-    "details": {
-        "inStock": "in stock",
-        "noStock": "out of stock",
-        "lowStock": "low stock"
-    },
-    "admin": {
-        "title": "Admin panel",
-        "create": {
-            "title": "Create product",
-            "name": "Product Name",
-            "price": "Price",
-            "inStock": "In stock",
-            "description": "Description",
-            "image": "Images (max 4; separated by ',')",
-            "submit": "Create",
-            "supported-methods": {
-                "title": "Irrigation methods",
-                "content": [
-                    "Drip Irrigation",
-                    "Micro Irrigation",
-                    "Subsurface Irrigation",
-                    "Sprinkler Irrigation"
                 ]
             }
         },

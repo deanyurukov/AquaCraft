@@ -25,6 +25,11 @@ const CheckoutPage = () => {
     async function fetchProducts() {
         setLoading(true);
         const products = await productsService.getAllByUserId();
+
+        if (products.length === 0) {
+            navigate("/products");
+        }
+
         setProducts(products);
         setLoading(false);
     }
@@ -42,10 +47,6 @@ const CheckoutPage = () => {
         const combined = calculateTotalPrice(products);
         setTotalPrice(combined);
     }, [products]);
-
-    if (loading) {
-        return <Spinner />;
-    }
 
     async function onSubmit(e) {
         e.preventDefault();
@@ -65,7 +66,7 @@ const CheckoutPage = () => {
         getErrorAndDisplay(data.message);
         setUser(prev => {
             prev.productsInCart = [];
-            return {...prev};
+            return { ...prev };
         });
         navigate(`/profile/order/${data.data._id}/details`);
 
@@ -78,6 +79,10 @@ const CheckoutPage = () => {
         finally {
             setSubmitLoading(false);
         }
+    }
+
+    if (loading) {
+        return <Spinner />;
     }
 
     return (
@@ -113,16 +118,16 @@ const CheckoutPage = () => {
                             ))
                         }
                     </div>
-                    <div>
+
+                    <hr />
+
+                    <div className="total">
                         <h5>{t("checkout.total")}</h5>
                         <h5>€{totalPrice.toFixed(2)}</h5>
                     </div>
 
-                    <hr />
-
                     <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
                 </div>
-
             </div>
         </div>
     )

@@ -22,6 +22,19 @@ const EditProductPage = () => {
 
         productToEdit.supportedMethods = formData.getAll("supportedMethods");
 
+        productToEdit.specs = [];
+
+        for (const [key, value] of Object.entries(productToEdit)) {
+            if (key.startsWith("specs.")) {
+                productToEdit.specs.push({
+                    name: key.split(".")[1],
+                    value
+                });
+
+                delete productToEdit[key];
+            }
+        }
+
         const [data, error] = await productsService.changeOne(productToEdit, product._id);
 
         if (error) {

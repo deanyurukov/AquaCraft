@@ -84,7 +84,7 @@
                 text-transform: uppercase;
                 font-weight: 600;
                 font-size: 0.7rem;
-                line-height: 1;
+                line-height: 1.25;
                 letter-spacing: 0.08rem;
                 color: var(--color-muted);
             }

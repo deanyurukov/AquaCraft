@@ -50,10 +50,7 @@ html {
 
 body {
     background: var(--color-white);
-
-    & #root>div {
-        font-family: var(--font-poppins);
-    }
+    font-family: var(--font-poppins);
 }
 
 img {

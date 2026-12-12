@@ -64,11 +64,11 @@ router.get("/export", async (req, res) => {
 });
 
 router.post("/create", async (req, res) => {
-    const { title, images, price, description, inStock, company, type, typeDetails, supportedMethods } = req.body;
+    const { title, images, price, description, inStock, company, type, typeDetails, supportedMethods, specs } = req.body;
     const imagesArray = images.split(",").map(image => image.trim());
 
     try {
-        const created = await Product.create({ title, images: imagesArray, price, description, inStock, company, type, typeDetails, supportedMethods });
+        const created = await Product.create({ title, images: imagesArray, price, description, inStock, company, type, typeDetails, supportedMethods, specs });
         return res.status(201).send({ message: "productCreated", data: created });
     }
     catch (err) {
@@ -110,11 +110,11 @@ router.delete("/delete/:id", async (req, res) => {
 
 router.put("/change/:id", async (req, res) => {
     const productId = req.params.id;
-    const { title, images, price, description, inStock, company, type, typeDetails, supportedMethods } = req.body;
+    const { title, images, price, description, inStock, company, type, typeDetails, supportedMethods, specs } = req.body;
     const imagesArray = images.split(",").map(image => image.trim());
 
     try {
-        const productEdited = await Product.findByIdAndUpdate(productId, { title, images: imagesArray, price, description, inStock, company, type, typeDetails, supportedMethods }, { runValidators: true, new: true });
+        const productEdited = await Product.findByIdAndUpdate(productId, { title, images: imagesArray, price, description, inStock, company, type, typeDetails, supportedMethods, specs }, { runValidators: true, new: true });
         return res.status(201).send({ message: "productUpdated", data: productEdited });
     }
     catch (err) {

@@ -77,6 +77,20 @@ const productSchema = new Schema(
             }],
             required: false,
             default: [],
+        },
+        specs: {
+            type: [{
+                _id: false,
+                name: {
+                    type: String,
+                    required: true
+                },
+                value: {
+                    type: Schema.Types.Mixed,
+                    required: true
+                }
+            }],
+            default: []
         }
     },
     {

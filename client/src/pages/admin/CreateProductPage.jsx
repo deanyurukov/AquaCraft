@@ -20,6 +20,19 @@ const CreateProductPage = () => {
 
         productToAdd.supportedMethods = formData.getAll("supportedMethods");
 
+        productToAdd.specs = [];
+
+        for (const [key, value] of Object.entries(productToAdd)) {
+            if (key.startsWith("specs.")) {
+                productToAdd.specs.push({
+                    name: key.split(".")[1],
+                    value
+                });
+
+                delete productToAdd[key];
+            }
+        }
+
         const [data, error] = await productsService.addOne(productToAdd);
 
         if (error) {
