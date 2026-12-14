@@ -126,7 +126,8 @@ const CheckoutPage = () => {
                         <h5>€{totalPrice.toFixed(2)}</h5>
                     </div>
 
-                    <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
+                    {/* <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
+                    <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
                 </div>
             </div>
         </div>

@@ -8,6 +8,8 @@ import Product from '../models/Product.js';
 const router = express.Router();
 
 router.post("/add", async (req, res) => {
+    return res.status(307).send({ message: "endpoint not available for now." });
+
     const [isValid, message, data] = await isUserValid(req.headers["x-authorization"]);
     const { name, town, phone, email, deliveryWay } = req.body;
 
