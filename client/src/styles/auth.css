@@ -11,10 +11,9 @@
 
     .form-wrapper {
         border-radius: 10px;
-        padding: 1.5rem;
-        width: clamp(300px, 70%, 400px);
-        background: #F4F5F7;
-        border: 1px solid #E4E4E4;
+        padding-top: 1rem;
+        padding-bottom: 3rem;
+        width: clamp(300px, 70%, 500px);
         display: flex;
         flex-direction: column;
         justify-content: center;

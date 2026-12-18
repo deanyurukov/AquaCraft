@@ -62,7 +62,7 @@ const LoginPage = () => {
                     </span>
                     <PasswordInput name={"password"} placeholder={`${t("login.password")}*`} />
 
-                    <button disabled={loading} className="form-submit" type="submit">{loading ? t("common.loading") : t("login.title")}</button>
+                    <button disabled={loading} className="link primary" type="submit">{loading ? t("common.loading") : t("login.title")}</button>
                 </form>
             </div>
         </div>

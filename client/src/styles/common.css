@@ -127,31 +127,6 @@ button.link {
     }
 }
 
-a.form-submit,
-button.form-submit {
-    padding: 0.8rem 1.5rem;
-    background: var(--color-white);
-    border: 1px solid #000;
-    border-radius: 4px;
-    color: #000;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1rem;
-
-    &:not(:disabled):hover {
-        background: #000;
-        color: var(--color-white);
-    }
-
-    &:disabled {
-        color: gray;
-        background: var(--color-white);
-        border-color: rgb(198, 198, 198);
-        cursor: not-allowed;
-    }
-}
-
 div.form-item {
     display: flex;
     flex-direction: column;

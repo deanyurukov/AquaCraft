@@ -72,7 +72,7 @@ const RegisterPage = () => {
                         <label htmlFor="agreement">{t("register.agreement.message")} <Link to={"/terms-and-conditions"}>{t("register.agreement.terms")}</Link> {t("register.agreement.and")} <Link to={"/privacy-policy"}>{t("register.agreement.privacy")}</Link>.</label>
                     </div>
 
-                    <button disabled={!hasUserAgreed || loading} className="form-submit" type="submit">{loading ? t("common.loading") : t("register.title")}</button>
+                    <button disabled={!hasUserAgreed || loading} className="link primary" type="submit">{loading ? t("common.loading") : t("register.title")}</button>
                 </form>
             </div>
         </div >
