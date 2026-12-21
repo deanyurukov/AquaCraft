@@ -5,7 +5,7 @@ const router = express.Router();
 
 router.get("/getOffices", async (req, res) => {
     const offices = await getAllOffices();
-    res.send({offices: offices.econt});
+    res.send(offices);
 });
 
 export default router;
