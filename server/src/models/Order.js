@@ -68,7 +68,21 @@ const orderSchema = new Schema(
         isCompleted: {
             type: Boolean,
             default: false,
-        }
+        },
+        deliveryOffice: {
+            id: {
+                type: String,
+                required: true,
+            },
+            name: {
+                type: String,
+                required: true,
+            },
+            address: {
+                type: String,
+                required: true,
+            },
+        },
     },
     {
         timestamps: true,
