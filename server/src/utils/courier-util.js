@@ -84,8 +84,8 @@ async function getEcontOffices() {
 
         cache.offices = data.map(office => ({
             id: office.id.toString(),
-            name: office.name,
-            address: office.address.fullAddress,
+            name: office.name.trim(),
+            address: office.address.fullAddress.trim(),
         }));
 
         cache.lastUpdated = Date.now();
