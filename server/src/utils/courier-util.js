@@ -16,9 +16,43 @@ const courierCache = {
 };
 
 export async function getAllOffices() {
+    const speedy = await getSpeedyOffices();
     const econt = await getEcontOffices();
-    
-    return { econt };
+    const pigeon = await getPigeonOffices();
+
+    return { speedy, econt, pigeon };
+}
+
+async function getSpeedyOffices() {
+    const cache = courierCache.speedy;
+
+    if (cache.lastUpdated && Date.now() - cache.lastUpdated < CACHE_TTL) {
+        return cache.offices;
+    }
+
+    try {
+        const res = await fetch("https://ee.econt.com/services/Nomenclatures/NomenclaturesService.getOffices.json");
+
+        if (!res.ok) {
+            throw new Error(`Speedy API error: ${res.status}`);
+        }
+
+        const data = (await res.json()).offices;
+
+        cache.offices = data.map(office => ({
+            id: office.id.toString(),
+            name: office.name,
+            address: office.address.fullAddress,
+        }));
+
+        cache.lastUpdated = Date.now();
+    }
+    catch (e) {
+        console.error(e.message);
+    }
+    finally {
+        return cache.offices;
+    }
 }
 
 async function getEcontOffices() {
@@ -33,6 +67,38 @@ async function getEcontOffices() {
 
         if (!res.ok) {
             throw new Error(`Econt API error: ${res.status}`);
+        }
+
+        const data = (await res.json()).offices;
+
+        cache.offices = data.map(office => ({
+            id: office.id.toString(),
+            name: office.name,
+            address: office.address.fullAddress,
+        }));
+
+        cache.lastUpdated = Date.now();
+    }
+    catch (e) {
+        console.error(e.message);
+    }
+    finally {
+        return cache.offices;
+    }
+}
+
+async function getPigeonOffices() {
+    const cache = courierCache.pigeon;
+
+    if (cache.lastUpdated && Date.now() - cache.lastUpdated < CACHE_TTL) {
+        return cache.offices;
+    }
+
+    try {
+        const res = await fetch("https://ee.econt.com/services/Nomenclatures/NomenclaturesService.getOffices.json");
+
+        if (!res.ok) {
+            throw new Error(`Pigeon Express API error: ${res.status}`);
         }
 
         const data = (await res.json()).offices;
