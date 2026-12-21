@@ -10,6 +10,8 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 export const secret = process.env.JWT_SECRET;
 export const port = process.env.PORT;
+export const speedyUsername = process.env.SPEEDY_USERNAME;
+export const speedyPassword = process.env.SPEEDY_PASSWORD;
 export const allowedOrigins = [process.env.DEPLOYED_CLIENT_PATH, "http://localhost:3000", "http://192.168.1.6:3000"];
 
 const uri = process.env.LOCAL_DB_URI_KEY || process.env.DEPLOYED_DB_URI_KEY;

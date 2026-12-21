@@ -1,4 +1,6 @@
-const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+import { speedyUsername, speedyPassword } from "../config.js";
+
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 const courierCache = {
     econt: {
@@ -31,7 +33,16 @@ async function getSpeedyOffices() {
     }
 
     try {
-        const res = await fetch("https://ee.econt.com/services/Nomenclatures/NomenclaturesService.getOffices.json");
+        const res = await fetch("https://api.speedy.bg/v1/location/office", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                userName: speedyUsername,
+                password: speedyPassword
+            })
+        });
 
         if (!res.ok) {
             throw new Error(`Speedy API error: ${res.status}`);
@@ -42,7 +53,7 @@ async function getSpeedyOffices() {
         cache.offices = data.map(office => ({
             id: office.id.toString(),
             name: office.name,
-            address: office.address.fullAddress,
+            address: office.address.fullAddressString,
         }));
 
         cache.lastUpdated = Date.now();
