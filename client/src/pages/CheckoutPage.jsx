@@ -100,7 +100,7 @@ const CheckoutPage = () => {
 
                         <div>
                             <label>{t("checkout.courier")}*</label>
-                            <SelectInput name={"deliveryWay"} options={[{ text: "-----------------", val: "" }, { text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }, { text: "Pigeon express", val: "pigeon" }]} />
+                            <SelectInput name={"deliveryWay"} options={[{ text: "-----------------", val: "" }, { text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />
                         </div>
                     </form>
                 </div>

@@ -36,7 +36,7 @@ const orderSchema = new Schema(
             type: String,
             required: [true, "allFields"],
             enum: {
-                values: ["speedy", "econt", "pigeon"],
+                values: ["speedy", "econt"],
                 message: "courier.invalid",
             },
         },
