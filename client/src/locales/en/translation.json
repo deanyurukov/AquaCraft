@@ -361,7 +361,17 @@
         "product": "Product",
         "price": "Price",
         "total": "Total price",
-        "finish": "Place Order"
+        "finish": "Place Order",
+        "toAddress": "To address",
+        "addressDescription": "Delivery to the specified address",
+        "toOffice": "To office",
+        "officeDescription": "Collection from a courier office",
+        "street": "Street and number",
+        "entrance": "Entrance",
+        "floor": "Floor",
+        "apartment": "Apartment",
+        "entranceFloorApartment": "Entrance / floor / apartment",
+        "instructions": "Additional information"
     },
     "profile": {
         "title": "My profile",

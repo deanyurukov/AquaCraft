@@ -11,6 +11,19 @@ import { useTranslation } from "react-i18next";
 import emailConfig from "../configs/email-config.js";
 import SelectInput from "../components/SelectInput.jsx";
 
+const DeliveryWayOption = ({ isSelected, iconClass, title, desc, ...props }) => {
+    return (
+        <div className={`delivery-option ${isSelected && "selected"}`} {...props}>
+            <i className={iconClass}></i>
+            
+            <div>
+                <h5>{title}</h5>
+                <p>{desc}</p>
+            </div>
+        </div>
+    );
+}
+
 const CheckoutPage = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -21,6 +34,7 @@ const CheckoutPage = () => {
     const navigate = useNavigate();
     const { t } = useTranslation();
     const { user, setUser } = useOutletContext();
+    const [isAddressDelivery, setAddressDelivery] = useState(true);
 
     async function fetchProducts() {
         setLoading(true);
@@ -94,10 +108,15 @@ const CheckoutPage = () => {
                     <h2>{t("checkout.details")}</h2>
                     <form>
                         <Input label={`${t("checkout.name")}*`} name={"name"} />
-                        <Input label={`${t("checkout.city")}*`} name={"town"} />
                         <Input label={`${t("checkout.phone")}*`} name={"phone"} type={"phone"} placeholder={"+359 123 456 789"} />
                         <Input label={`${t("checkout.email")}*`} name={"email"} type={"email"} value={userEmail} />
 
+                        <div className="deliveries">
+                            <DeliveryWayOption onClick={() => setAddressDelivery(true)} isSelected={isAddressDelivery} iconClass="fa-solid fa-house" title={t("checkout.toAddress")} desc={t("checkout.addressDescription")} />
+                            <DeliveryWayOption onClick={() => setAddressDelivery(false)} isSelected={!isAddressDelivery} iconClass="fa-solid fa-truck" title={t("checkout.toOffice")} desc={t("checkout.officeDescription")} />
+                        </div>
+
+                        <Input label={`${t("checkout.city")}*`} name={"town"} />
                         <div>
                             <label>{t("checkout.courier")}*</label>
                             <SelectInput name={"deliveryWay"} options={[{ text: "-----------------", val: "" }, { text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />

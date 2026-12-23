@@ -361,7 +361,17 @@
         "product": "Продукт",
         "price": "Цена",
         "total": "Обща сума",
-        "finish": "Завърши поръчката"
+        "finish": "Завърши поръчката",
+        "toAddress": "До адрес",
+        "addressDescription": "Доставка до посочен адрес",
+        "toOffice": "До офис",
+        "officeDescription": "Получаване от офис на куриер",
+        "street": "Улица и номер",
+        "entrance": "Вход",
+        "floor": "Етаж",
+        "apartment": "Апартамент",
+        "entranceFloorApartment": "Вход / етаж / апартамент",
+        "instructions": "Допълнителна информация"
     },
     "profile": {
         "title": "Моят профил",
