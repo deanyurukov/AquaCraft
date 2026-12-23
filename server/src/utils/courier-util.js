@@ -112,14 +112,14 @@ async function getEcontOffices() {
 }
 
 async function getSpeedyCities() {
-    const cache = courierCache.speedy;
+    const cache = citiesCache.speedy;
 
     if (cache.lastUpdated && Date.now() - cache.lastUpdated < CACHE_TTL) {
-        return cache.offices;
+        return cache.cities;
     }
 
     try {
-        const res = await fetch("https://api.speedy.bg/v1/location/office", {
+        const res = await fetch("https://api.speedy.bg/v1/location/site/csv/100", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -134,13 +134,24 @@ async function getSpeedyCities() {
             throw new Error(`Speedy API error: ${res.status}`);
         }
 
-        const data = (await res.json()).offices;
+        const csv = await res.text();
 
-        cache.offices = data.map(office => ({
-            id: office.id.toString(),
-            name: office.name,
-            address: office.address.fullAddressString,
-        }));
+        const cities = csv
+            .trim()
+            .split("\n")
+            .splice(1)
+            .map(line => {
+                const fields = line.split(",");
+
+                return {
+                    id: fields[0],
+                    bg: `${fields[5]}, общ. ${fields[7]}, обл. ${fields[9]}`,
+                    en: `${fields[6]}, ${fields[8]} Municipality, ${fields[10]} Region`,
+                    postCode: fields[11]
+                };
+            }).sort((a, b) => a.bg.localeCompare(b.bg));
+
+        cache.cities = cities;
 
         cache.lastUpdated = Date.now();
     }
@@ -148,7 +159,7 @@ async function getSpeedyCities() {
         console.error(e.message);
     }
     finally {
-        return cache.offices;
+        return cache.cities;
     }
 }
 
