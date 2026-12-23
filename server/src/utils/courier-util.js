@@ -65,7 +65,8 @@ async function getSpeedyOffices() {
 
         cache.offices = data.map(office => ({
             id: office.id.toString(),
-            name: office.name,
+            bg: office.name,
+            en: office.nameEn,
             address: office.address.fullAddressString,
         }));
 
@@ -97,7 +98,8 @@ async function getEcontOffices() {
 
         cache.offices = data.map(office => ({
             id: office.id.toString(),
-            name: office.name.trim(),
+            bg: office.name,
+            en: office.nameEn,
             address: office.address.fullAddress.trim(),
         }));
 
@@ -144,10 +146,10 @@ async function getSpeedyCities() {
                 const fields = line.split(",");
 
                 return {
-                    id: fields[0],
+                    id: Number(fields[0]),
                     bg: `${fields[5]}, общ. ${fields[7]}, обл. ${fields[9]}`,
                     en: `${fields[6]}, ${fields[8]} Municipality, ${fields[10]} Region`,
-                    postCode: fields[11]
+                    postCode: Number(fields[11])
                 };
             }).sort((a, b) => a.bg.localeCompare(b.bg));
 
@@ -179,9 +181,12 @@ async function getEcontCities() {
 
         const data = (await res.json()).cities;
 
-        cache.cities = data.map(city => {
-            return city.name;
-        }).sort();
+        cache.cities = data.map(city => ({
+            id: city.id,
+            bg: `${city.name}, обл. ${city.regionName}`,
+            en: `${city.nameEn}, ${city.regionNameEn} Region`,
+            postCode: Number(city.postCode)
+        })).sort((a, b) => a.bg.localeCompare(b.bg));
 
         cache.lastUpdated = Date.now();
     }
