@@ -64,11 +64,12 @@ async function getSpeedyOffices() {
         const data = (await res.json()).offices;
 
         cache.offices = data.map(office => ({
-            id: office.id.toString(),
+            id: office.id,
             bg: office.name,
             en: office.nameEn,
             address: office.address.fullAddressString,
-        }));
+            city: office.address.siteName
+        })).sort((a, b) => a.city.localeCompare(b.city));
 
         cache.lastUpdated = Date.now();
     }
@@ -97,11 +98,12 @@ async function getEcontOffices() {
         const data = (await res.json()).offices;
 
         cache.offices = data.map(office => ({
-            id: office.id.toString(),
+            id: office.id,
             bg: office.name,
             en: office.nameEn,
             address: office.address.fullAddress.trim(),
-        }));
+            city: office.address.city.name
+        })).sort((a, b) => a.city.localeCompare(b.city));
 
         cache.lastUpdated = Date.now();
     }
