@@ -36,42 +36,40 @@
                 margin-top: 0;
             }
 
+            &>* {
+                width: 80%;
+
+                @media (width <=800px) {
+                    width: 100%;
+                }
+            }
+
             h2 {
                 font-size: 1.8rem;
                 font-weight: 500;
             }
 
-            form>div:not(.deliveries) {
+            form {
                 display: flex;
                 flex-direction: column;
-                gap: 0.8rem;
+                gap: 1.5rem;
+                
+                &>div:not(.deliveries) {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.8rem;
 
-                label {
-                    font-weight: 500;
-                    font-size: 1.05rem;
-                    margin-top: 1.5rem;
-                }
-
-                input,
-                select {
-                    width: 80%;
-
-                    @media (width <=800px) {
-                        width: 100%;
+                    label {
+                        font-weight: 500;
+                        font-size: 1.05rem;
                     }
                 }
             }
 
             .deliveries {
-                width: 80%;
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
                 gap: 1rem;
-                margin-top: 1.5rem;
-
-                @media (width <=800px) {
-                    width: 100%;
-                }
 
                 .delivery-option {
                     border: 2px solid var(--color-border);

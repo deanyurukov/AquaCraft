@@ -10,12 +10,13 @@ import { calculateTotalPrice } from "../services/helpers.js";
 import { useTranslation } from "react-i18next";
 import emailConfig from "../configs/email-config.js";
 import SelectInput from "../components/SelectInput.jsx";
+import Select, { components } from "react-select";
 
 const DeliveryWayOption = ({ isSelected, iconClass, title, desc, ...props }) => {
     return (
         <div className={`delivery-option ${isSelected && "selected"}`} {...props}>
             <i className={iconClass}></i>
-            
+
             <div>
                 <h5>{title}</h5>
                 <p>{desc}</p>
@@ -32,11 +33,12 @@ const CheckoutPage = () => {
     const [totalPrice, setTotalPrice] = useState(0);
     const [userEmail, setUserEmail] = useState("");
     const navigate = useNavigate();
-    const { t } = useTranslation();
-    const { user, setUser, cities, offices } = useOutletContext();
+    const { t, i18n } = useTranslation();
+    const { user, setUser, locations } = useOutletContext();
     const [isAddressDelivery, setAddressDelivery] = useState(true);
     const [selectedCourier, setSelectedCourier] = useState("speedy");
-    const [selectedCity, setSelectedCity] = useState("");
+    const [cities, setCities] = useState([]);
+    const [selectedCity, setSelectedCity] = useState(null);
 
     async function fetchProducts() {
         setLoading(true);
@@ -63,6 +65,17 @@ const CheckoutPage = () => {
         const combined = calculateTotalPrice(products);
         setTotalPrice(combined);
     }, [products]);
+
+    useEffect(() => {
+        if (!locations) return;
+        const cityValue = isAddressDelivery ? "officeCities" : "addressCities";
+        const cities = locations[cityValue][selectedCourier];
+        setCities(cities);
+        setSelectedCity(cities.length > 0
+            ? { value: cities[0].id, label: cities[0].name }
+            : null
+        );
+    }, [locations, isAddressDelivery, selectedCourier]);
 
     async function onSubmit(e) {
         e.preventDefault();
@@ -97,7 +110,7 @@ const CheckoutPage = () => {
         }
     }
 
-    if (loading) {
+    if (loading || !cities) {
         return <Spinner />;
     }
 
@@ -123,7 +136,68 @@ const CheckoutPage = () => {
                             <SelectInput onChange={(e) => setSelectedCourier(e.target.value)} value={selectedCourier} name={"courier"} options={[{ text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />
                         </div>
 
-                        <Input label={`${t("checkout.city")}*`} name={"town"} />
+                        <div>
+                            <label>{t("checkout.city")}*</label>
+                            <Select
+                                value={selectedCity}
+                                onChange={option => setSelectedCity(option)}
+                                isSearchable
+                                name="town"
+                                components={{
+                                    IndicatorSeparator: () => null,
+                                    DropdownIndicator: props => (
+                                        <components.DropdownIndicator {...props}>
+                                            <svg viewBox="0 0 24 24" width="24" height="24">
+                                                <path fill="#9F9F9F" d="M7 10l5 5 5-5z" />
+                                            </svg>
+                                        </components.DropdownIndicator>
+                                    )
+                                }}
+                                options={
+                                    cities.map(city => ({
+                                        value: city.id,
+                                        label: city.name
+                                    }))
+                                }
+                                noOptionsMessage={() => t("checkout.noResult")}
+                                styles={{
+                                    control: (base, state) => ({
+                                        ...base,
+                                        border: `2px solid ${state.isFocused ? "var(--color-primary)" : "var(--color-gray)"}`,
+                                        borderRadius: state.isFocused ? "3px" : "0",
+                                        outline: "none",
+                                        boxShadow: "none",
+                                        width: "100%",
+                                        minHeight: "unset",
+                                        fontSize: "0.9rem",
+                                        color: "#000000",
+                                        padding: "0.35rem 0.5rem",
+                                        transition: "all 0.2s linear",
+                                        "&:hover": {
+                                            borderColor: state.isFocused ? "var(--color-primary)" : "var(--color-gray)",
+                                        }
+                                    }),
+                                    menu: base => ({
+                                        ...base,
+                                        borderRadius: "0",
+                                        zIndex: 10
+                                    }),
+                                    option: (base, state) => ({
+                                        ...base,
+                                        backgroundColor: state.isSelected
+                                            ? "var(--color-primary)"
+                                            : state.isFocused
+                                                ? "var(--color-primary-pale)"
+                                                : "white",
+                                        color: state.isSelected ? "white" : "inherit",
+                                        cursor: "pointer",
+                                        "&:active": {
+                                            backgroundColor: "var(--color-primary-pale)"
+                                        }
+                                    })
+                                }}
+                            />
+                        </div>
                     </form>
                 </div>
 

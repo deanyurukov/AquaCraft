@@ -31,14 +31,14 @@ export async function getCheckoutLocations() {
     const speedyCities = await getSpeedyCities();
     const econtCities = await getEcontCities();
 
-    const getOfficeCities = offices => [...new Set(
-        offices.map(office => office.city)
-    )].sort((a, b) => a.localeCompare(b, "bg"));
+    const getOfficeCities = offices => [...new Map(
+        offices.map(office => [office.city.id, office.city])
+    ).values()].sort((a, b) => a.name.localeCompare(b.name));
 
     return {
         offices: {
-            speedy: speedyOffices,
-            econt: econtOffices
+            speedy: speedyOffices.map(({ city, ...office }) => office),
+            econt: econtOffices.map(({ city, ...office }) => office)
         },
         officeCities: {
             speedy: getOfficeCities(speedyOffices),
@@ -81,8 +81,11 @@ async function getSpeedyOffices() {
             bg: office.name,
             en: office.nameEn,
             address: office.address.fullAddressString,
-            city: office.address.siteName
-        })).sort((a, b) => a.city.localeCompare(b.city));
+            city: {
+                id: office.address.siteId,
+                name: office.address.siteName
+            }
+        })).sort((a, b) => a.city.name.localeCompare(b.city.name));
 
         cache.lastUpdated = Date.now();
     }
@@ -115,8 +118,11 @@ async function getEcontOffices() {
             bg: office.name,
             en: office.nameEn,
             address: office.address.fullAddress.trim(),
-            city: office.address.city.name
-        })).sort((a, b) => a.city.localeCompare(b.city));
+            city: {
+                id: office.address.city.id,
+                name: office.address.city.name
+            }
+        })).sort((a, b) => a.city.name.localeCompare(b.city.name));
 
         cache.lastUpdated = Date.now();
     }
@@ -162,11 +168,9 @@ async function getSpeedyCities() {
 
                 return {
                     id: Number(fields[0]),
-                    bg: `${fields[5]}, общ. ${fields[7]}, обл. ${fields[9]}`,
-                    en: `${fields[6]}, ${fields[8]} Municipality, ${fields[10]} Region`,
-                    postCode: Number(fields[11])
+                    name: `${fields[5]}, общ. ${fields[7]}, обл. ${fields[9]}`,
                 };
-            }).sort((a, b) => a.bg.localeCompare(b.bg));
+            }).sort((a, b) => a.name.localeCompare(b.name));
 
         cache.cities = cities;
 
@@ -198,10 +202,8 @@ async function getEcontCities() {
 
         cache.cities = data.map(city => ({
             id: city.id,
-            bg: `${city.name}, обл. ${city.regionName}`,
-            en: `${city.nameEn}, ${city.regionNameEn} Region`,
-            postCode: Number(city.postCode)
-        })).sort((a, b) => a.bg.localeCompare(b.bg));
+            name: `${city.name}, обл. ${city.regionName}`,
+        })).sort((a, b) => a.name.localeCompare(b.name));
 
         cache.lastUpdated = Date.now();
     }

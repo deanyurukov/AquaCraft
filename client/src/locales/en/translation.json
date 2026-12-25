@@ -355,6 +355,7 @@
         "details": "Payment details",
         "name": "Name",
         "city": "City",
+        "noResult": "No result found!",
         "phone": "Phone Number",
         "email": "Email",
         "courier": "Courier",
