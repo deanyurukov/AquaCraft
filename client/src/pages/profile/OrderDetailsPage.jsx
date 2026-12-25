@@ -75,7 +75,7 @@ const OrderDetailsPage = () => {
                             <td>{order.email}</td>
                             <td>{order.phone}</td>
                             <td>{String(order.town)[0].toUpperCase() + String(order.town).slice(1)}</td>
-                            <td>{order.deliveryWay}</td>
+                            <td>{order.courier}</td>
                         </tr>
                     </tbody>
                 </table>

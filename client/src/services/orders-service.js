@@ -1,7 +1,7 @@
 import { endpoints } from "../api/endpoints.js";
 
 export default {
-    addOrder: async (name, town, phone, email, deliveryWay) => {
+    addOrder: async (name, town, phone, email, courier) => {
         try {
             const response = await fetch(endpoints.addOrder, {
                 method: "POST",
@@ -14,7 +14,7 @@ export default {
                     town: town.trim(),
                     phone: phone.trim(),
                     email: email.trim(),
-                    deliveryWay,
+                    courier,
                 })
             });
 

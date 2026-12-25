@@ -1,16 +1,5 @@
 import { Schema, Types, model } from "mongoose";
 
-const bulgarianCitiesAndTowns = [
-    "sofia", "plovdiv", "varna", "burgas", "ruse", "stara zagora", "pleven", "sliven", "dobrich", "shumen",
-    "pernik", "haskovo", "blagoevgrad", "yambol", "veliko tarnovo", "pazardzhik", "vratsa", "gabrovo", "asenovgrad",
-    "vidin", "kazanlak", "kyustendil", "kardzhali", "montana", "dimitrovgrad", "lovech", "silistra", "targovishte",
-    "dupnitsa",
-    "софия", "пловдив", "варна", "бургас", "русе", "стара загора", "плевен", "сливен", "добрич", "шумен",
-    "перник", "хасково", "благоевград", "ямбол", "велико търново", "пазарджик", "враца", "габрово", "асеновград",
-    "видин", "казанлък", "кюстендил", "кърджали", "монтана", "димитровград", "ловеч", "силистра", "търговище",
-    "дупница"
-];
-
 const orderSchema = new Schema(
     {
         email: {
@@ -44,7 +33,6 @@ const orderSchema = new Schema(
             type: String,
             required: [true, "allFields"],
             enum: {
-                values: bulgarianCitiesAndTowns,
                 message: "town.invalid",
             },
         },

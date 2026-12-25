@@ -8,6 +8,7 @@ import UnderConstruction from "../components/UnderConstruction";
 import Chatbot from "../components/Chatbot";
 import authService from "../services/auth-service";
 import productsService from "../services/products-service";
+import courierService from "../services/courier-service";
 
 const MainLayout = () => {
     const { error, getErrorAndDisplay } = useContext(appContext);
@@ -15,6 +16,8 @@ const MainLayout = () => {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [products, setProducts] = useState(null);
+    const [cities, setCities] = useState([]);
+    const [offices, setOffices] = useState([]);
 
     async function getUser() {
         try {
@@ -96,9 +99,17 @@ const MainLayout = () => {
         navigate("/cart");
     }
 
+    async function getCitiesAndOffices() {
+        const cities = await courierService.getAllCities();
+        const offices = await courierService.getAllOffices();
+        setCities(cities);
+        setOffices(offices);
+    }
+
     useEffect(() => {
         getUser();
         getProducts();
+        getCitiesAndOffices();
     }, []);
 
     useEffect(() => {
@@ -114,7 +125,7 @@ const MainLayout = () => {
             {error && <ErrorMessage key={error} error={error} />}
             <UnderConstruction />
             <Navbar user={user} products={products} unlikeProduct={unlikeProduct} addToCart={addToCart} setUser={setUser} />
-            <Outlet context={{ user, setUser, products, setProducts, unlikeProduct, likeProduct, addToCart }} />
+            <Outlet context={{ user, setUser, products, setProducts, unlikeProduct, likeProduct, addToCart, cities, offices }} />
             <Chatbot />
             <Footer />
         </>

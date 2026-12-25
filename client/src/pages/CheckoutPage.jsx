@@ -33,8 +33,9 @@ const CheckoutPage = () => {
     const [userEmail, setUserEmail] = useState("");
     const navigate = useNavigate();
     const { t } = useTranslation();
-    const { user, setUser } = useOutletContext();
+    const { user, setUser, cities, offices } = useOutletContext();
     const [isAddressDelivery, setAddressDelivery] = useState(true);
+    const [selectedCourier, setSelectedCourier] = useState("speedy");
 
     async function fetchProducts() {
         setLoading(true);
@@ -67,9 +68,9 @@ const CheckoutPage = () => {
         if (submitLoading) return;
         setSubmitLoading(true);
 
-        const { name, town, phone, email, deliveryWay } = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
+        const { name, town, phone, email, courier } = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
 
-        const [data, error] = await ordersService.addOrder(name, town, phone, email, deliveryWay);
+        const [data, error] = await ordersService.addOrder(name, town, phone, email, courier);
 
         if (error) {
             getErrorAndDisplay(error);
@@ -116,11 +117,12 @@ const CheckoutPage = () => {
                             <DeliveryWayOption onClick={() => setAddressDelivery(false)} isSelected={!isAddressDelivery} iconClass="fa-solid fa-truck" title={t("checkout.toOffice")} desc={t("checkout.officeDescription")} />
                         </div>
 
-                        <Input label={`${t("checkout.city")}*`} name={"town"} />
                         <div>
                             <label>{t("checkout.courier")}*</label>
-                            <SelectInput name={"deliveryWay"} options={[{ text: "-----------------", val: "" }, { text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />
+                            <SelectInput onChange={(e) => setSelectedCourier(e.target.value)} value={selectedCourier} name={"courier"} options={[{ text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />
                         </div>
+
+                        <Input label={`${t("checkout.city")}*`} name={"town"} />
                     </form>
                 </div>
 
