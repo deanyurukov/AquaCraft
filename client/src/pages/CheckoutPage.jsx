@@ -36,6 +36,7 @@ const CheckoutPage = () => {
     const { user, setUser, cities, offices } = useOutletContext();
     const [isAddressDelivery, setAddressDelivery] = useState(true);
     const [selectedCourier, setSelectedCourier] = useState("speedy");
+    const [selectedCity, setSelectedCity] = useState("");
 
     async function fetchProducts() {
         setLoading(true);

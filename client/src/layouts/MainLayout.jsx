@@ -16,8 +16,7 @@ const MainLayout = () => {
     const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [products, setProducts] = useState(null);
-    const [cities, setCities] = useState([]);
-    const [offices, setOffices] = useState([]);
+    const [locations, setLocations] = useState([]);
 
     async function getUser() {
         try {
@@ -99,17 +98,15 @@ const MainLayout = () => {
         navigate("/cart");
     }
 
-    async function getCitiesAndOffices() {
-        const cities = await courierService.getAllCities();
-        const offices = await courierService.getAllOffices();
-        setCities(cities);
-        setOffices(offices);
+    async function getLocationsAndOffices() {
+        const locations = await courierService.getLocations();
+        setLocations(locations);
     }
 
     useEffect(() => {
         getUser();
         getProducts();
-        getCitiesAndOffices();
+        getLocationsAndOffices();
     }, []);
 
     useEffect(() => {
@@ -125,7 +122,7 @@ const MainLayout = () => {
             {error && <ErrorMessage key={error} error={error} />}
             <UnderConstruction />
             <Navbar user={user} products={products} unlikeProduct={unlikeProduct} addToCart={addToCart} setUser={setUser} />
-            <Outlet context={{ user, setUser, products, setProducts, unlikeProduct, likeProduct, addToCart, cities, offices }} />
+            <Outlet context={{ user, setUser, products, setProducts, unlikeProduct, likeProduct, addToCart, locations }} />
             <Chatbot />
             <Footer />
         </>

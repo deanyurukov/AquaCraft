@@ -1,16 +1,11 @@
 import express from "express";
-import { getAllCities, getAllOffices } from "../utils/courier-util.js";
+import { getCheckoutLocations } from "../utils/courier-util.js";
 
 const router = express.Router();
 
-router.get("/getOffices", async (req, res) => {
-    const offices = await getAllOffices();
-    res.send(offices);
-});
-
-router.get("/getCities", async (req, res) => {
-    const cities = await getAllCities();
-    res.send(cities);
+router.get("/getLocations", async (req, res) => {
+    const locations = await getCheckoutLocations();
+    res.send(locations);
 });
 
 export default router;

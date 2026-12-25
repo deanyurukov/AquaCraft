@@ -27,6 +27,5 @@ export const endpoints = {
     getAllOrders: `${baseUrl}/admin/orders/all`,
     completeOrder: (orderId) => `${baseUrl}/admin/complete/${orderId}`,
 
-    getAllOffices: `${baseUrl}/couriers/getOffices`,
-    getAllCities: `${baseUrl}/couriers/getCities`
+    getLocations: `${baseUrl}/couriers/getLocations`,
 };

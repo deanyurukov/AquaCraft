@@ -24,18 +24,31 @@ const citiesCache = {
     }
 };
 
-export async function getAllOffices() {
-    const speedy = await getSpeedyOffices();
-    const econt = await getEcontOffices();
+export async function getCheckoutLocations() {
+    const speedyOffices = await getSpeedyOffices();
+    const econtOffices = await getEcontOffices();
 
-    return { speedy, econt };
-}
+    const speedyCities = await getSpeedyCities();
+    const econtCities = await getEcontCities();
 
-export async function getAllCities() {
-    const speedy = await getSpeedyCities();
-    const econt = await getEcontCities();
+    const getOfficeCities = offices => [...new Set(
+        offices.map(office => office.city)
+    )].sort((a, b) => a.localeCompare(b, "bg"));
 
-    return { speedy, econt };
+    return {
+        offices: {
+            speedy: speedyOffices,
+            econt: econtOffices
+        },
+        officeCities: {
+            speedy: getOfficeCities(speedyOffices),
+            econt: getOfficeCities(econtOffices)
+        },
+        addressCities: {
+            speedy: speedyCities,
+            econt: econtCities
+        }
+    };
 }
 
 async function getSpeedyOffices() {
