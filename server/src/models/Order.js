@@ -21,7 +21,7 @@ const orderSchema = new Schema(
             required: [true, "allFields"],
             match: [/^\+?359[\s]?8\d{2}[\s]?\d{3}[\s]?\d{3}$/, "phone.invalid"]
         },
-        deliveryWay: {
+        courier: {
             type: String,
             required: [true, "allFields"],
             enum: {
@@ -29,12 +29,23 @@ const orderSchema = new Schema(
                 message: "courier.invalid",
             },
         },
-        town: {
+        deliveryMethod: {
             type: String,
             required: [true, "allFields"],
             enum: {
-                message: "town.invalid",
+                values: ["toAddress", "toOffice"],
+                message: "Invalid delivery method",
             },
+        },
+        town: {
+            id: {
+                type: Number,
+                required: true,
+            },
+            name: {
+                type: String,
+                required: true,
+            }
         },
         userId: {
             type: Types.ObjectId,
@@ -57,20 +68,24 @@ const orderSchema = new Schema(
             type: Boolean,
             default: false,
         },
-        deliveryOffice: {
+        office: {
+            _id: false,
             id: {
-                type: String,
-                required: true,
+                type: Number,
             },
-            name: {
+            bg: {
                 type: String,
-                required: true,
+            },
+            en: {
+                type: String,
             },
             address: {
                 type: String,
-                required: true,
             },
         },
+        street: String,
+        entrance: String,
+        instructions: String
     },
     {
         timestamps: true,

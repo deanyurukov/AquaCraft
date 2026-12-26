@@ -52,7 +52,7 @@ export async function createOrder(userId, productId, overrides = {}) {
         town: "plovdiv",
         phone: "+359888123456",
         email: "test@example.com",
-        deliveryWay: "Speedy",
+        courier: "speedy",
         userId,
         orderData: [{ product: productId, quantity: 2 }],
         ...overrides

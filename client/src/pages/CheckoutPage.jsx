@@ -39,7 +39,7 @@ const CheckoutPage = () => {
     const [selectedCourier, setSelectedCourier] = useState("speedy");
     const [cities, setCities] = useState([]);
     const [selectedCity, setSelectedCity] = useState(null);
-    const [offices, setOffices] = useState(null);
+    const [offices, setOffices] = useState([]);
     const [selectedOffice, setSelectedOffice] = useState(null);
 
     async function fetchProducts() {
@@ -95,9 +95,27 @@ const CheckoutPage = () => {
         if (submitLoading) return;
         setSubmitLoading(true);
 
-        const { name, town, phone, email, courier } = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
+        const formData = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
 
-        const [data, error] = await ordersService.addOrder(name, town, phone, email, courier);
+        const requestBody = {
+            name: formData.name.trim(),
+            phone: formData.phone.trim(),
+            email: formData.email.trim(),
+            deliveryMethod: isAddressDelivery ? "toAddress" : "toOffice",
+            courier: selectedCourier,
+            town: cities.find(c => c.id === selectedCity.value)
+        }
+
+        if (requestBody.deliveryMethod === "toAddress") {
+            requestBody.street = formData.street.trim();
+            requestBody.entrance = formData.entrance.trim();
+            requestBody.instructions = formData.instructions.trim();
+        }
+        else {
+            requestBody.office = offices.find(o => o.id === selectedOffice.value);
+        }
+
+        const [data, error] = await ordersService.addOrder(requestBody);
 
         if (error) {
             getErrorAndDisplay(error);
@@ -110,7 +128,8 @@ const CheckoutPage = () => {
             prev.productsInCart = [];
             return { ...prev };
         });
-        navigate(`/profile/order/${data.data._id}/details`);
+        setProducts([]);
+        // navigate(`/profile/order/${data.data._id}/details`);
 
         try {
             // emailjs.send(emailConfig.supportService, emailConfig.orderTemplate, data.data);
@@ -168,7 +187,7 @@ const CheckoutPage = () => {
                                 <Input label={`${t("checkout.street")}*`} name={"street"} type={"text"} />
                                 <Input label={`${t("checkout.entranceFloorApartment")}*`} name={"entrance"} type={"text"} />
                                 <div className="form-item">
-                                    <label htmlFor="instructions">{t("checkout.instructions")}*</label>
+                                    <label htmlFor="instructions">{t("checkout.instructions")}</label>
                                     <textarea className="item" name="instructions" id="instructions"></textarea>
                                 </div>
                             </>
@@ -213,8 +232,8 @@ const CheckoutPage = () => {
                         <h5>€{totalPrice.toFixed(2)}</h5>
                     </div>
 
-                    {/* <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
-                    <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
+                    <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
+                    {/* <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
                 </div>
             </div>
         </div>

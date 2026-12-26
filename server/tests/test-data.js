@@ -20,7 +20,7 @@ export const order = {
     town: "plovdiv",
     phone: "+359888123456",
     email: "test@example.com",
-    deliveryWay: "speedy",
+    courier: "speedy",
     deliveryOffice: {
         id: "10",
         name: "Test office name",

@@ -72,7 +72,7 @@ describe("POST /orders/add", () => {
                 name: ""
             });
 
-        expect(response.status).toBe(409);
+        expect(response.status).toBe(400);
         expect(response.body.message).toBe("allFields");
     });
 

@@ -4,6 +4,7 @@ import { isUserValid } from '../utils/auth-util.js';
 import User from '../models/User.js';
 import { getErrorMessage } from '../utils/error-util.js';
 import Product from '../models/Product.js';
+import { getCheckoutLocations } from '../utils/courier-util.js';
 
 const router = express.Router();
 
@@ -11,11 +12,45 @@ router.post("/add", async (req, res) => {
     // return res.status(307).send({ message: "endpoint not available for now." });
 
     const [isValid, message, data] = await isUserValid(req.headers["x-authorization"]);
-    const { name, town, phone, email, deliveryWay } = req.body;
+    const { name, town, phone, email, courier, deliveryMethod, ...additional } = req.body;
 
     if (isValid) {
-        if (name === "" || town === "" || phone === "" || email === "" || deliveryWay === "") {
-            return res.status(409).send({ message: 'allFields' });
+        if (name === "" || town.id === undefined || phone === "" || email === "" || courier === "" || deliveryMethod === "") {
+            return res.status(400).send({ message: 'allFields' });
+        }
+
+        if (deliveryMethod === "toAddress") {
+            if (additional.street === "" || additional.entrance === "") {
+                return res.status(400).send({ message: 'allFields' });
+            }
+        }
+        else {
+            if (additional.office.id === undefined) {
+                return res.status(400).send({ message: "allFields" });
+            }
+        }
+
+        const locations = await getCheckoutLocations();
+
+        const isValidCity = deliveryMethod === "toAddress"
+            ? locations.addressCities[courier].some(city => city.id === town.id)
+            : locations.officeCities[courier].some(city => city.id === town.id);
+
+        if (!isValidCity) {
+            return res.status(400).send({ message: "Provided town is invalid." });
+        }
+
+        if (deliveryMethod === "toOffice") {
+            const isValidOffice = locations.offices[courier].some(office =>
+                office.id === req.body.office.id &&
+                office.city.id === town.id
+            );
+
+            if (!isValidOffice) {
+                return res.status(400).send({ message: "Provided office is invalid." });
+            }
+
+            delete additional.office.city;
         }
 
         const user = await User.findOne({ email: data.email });
@@ -26,12 +61,14 @@ router.post("/add", async (req, res) => {
 
         const order = {
             name,
-            town: town.toLowerCase(),
             phone,
             email,
-            deliveryWay,
+            deliveryMethod,
+            courier,
+            town,
             userId: user._id,
-            orderData: []
+            orderData: [],
+            ...additional
         };
 
         let orderDays = 1;

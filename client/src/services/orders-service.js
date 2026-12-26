@@ -1,7 +1,7 @@
 import { endpoints } from "../api/endpoints.js";
 
 export default {
-    addOrder: async (name, town, phone, email, courier) => {
+    addOrder: async (body) => {
         try {
             const response = await fetch(endpoints.addOrder, {
                 method: "POST",
@@ -9,13 +9,7 @@ export default {
                     "Content-Type": "application/json",
                     "X-Authorization": JSON.parse(localStorage.getItem("accessToken"))
                 },
-                body: JSON.stringify({
-                    name: name.trim(),
-                    town: town.trim(),
-                    phone: phone.trim(),
-                    email: email.trim(),
-                    courier,
-                })
+                body: JSON.stringify(body)
             });
 
             const data = await response.json();
