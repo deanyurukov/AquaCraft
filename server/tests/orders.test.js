@@ -11,11 +11,15 @@ import {
     createOrder
 } from "./helpers";
 import { user, order } from "./test-data";
+import { getCheckoutLocations } from "../src/utils/courier-util";
 
 describe("POST /orders/add", () => {
     it("creates an order successfully", async () => {
         const registerResponse = await registerSuccessfulUser();
         const token = registerResponse.body.accessToken;
+
+        const locations = await getCheckoutLocations();
+        const validCity = locations.addressCities.speedy[0];
 
         const product = await createProduct();
         const registeredUser = await User.findOne({ email: user.email });
@@ -30,7 +34,10 @@ describe("POST /orders/add", () => {
         const response = await request(app)
             .post("/orders/add")
             .set("X-Authorization", token)
-            .send(order);
+            .send({
+                ...order,
+                town: validCity
+            });
 
         expect(response.status).toBe(201);
         expect(response.body.message).toBe("orderSuccess");
@@ -47,14 +54,54 @@ describe("POST /orders/add", () => {
         expect(createdOrder).not.toBeNull();
     });
 
-    it("returns an error if the cart is empty", async () => {
+    it("creates an order with office delivery successfully", async () => {
         const registerResponse = await registerSuccessfulUser();
         const token = registerResponse.body.accessToken;
+
+        const locations = await getCheckoutLocations();
+        const office = locations.offices.speedy[0];
+
+        const product = await createProduct();
+        const registeredUser = await User.findOne({ email: user.email });
+
+        registeredUser.productsInCart.push({
+            product: product._id,
+            quantity: 2
+        });
+
+        await registeredUser.save();
 
         const response = await request(app)
             .post("/orders/add")
             .set("X-Authorization", token)
-            .send(order);
+            .send({
+                ...order,
+                deliveryMethod: "toOffice",
+                town: office.city,
+                office
+            });
+
+        expect(response.status).toBe(201);
+        expect(response.body.message).toBe("orderSuccess");
+        expect(response.body.data.deliveryMethod).toBe("toOffice");
+
+        const createdOrder = await Order.findOne({ userId: registeredUser._id });
+        expect(createdOrder.office.id).toBe(office.id);
+    });
+
+    it("returns an error if the cart is empty", async () => {
+        const registerResponse = await registerSuccessfulUser();
+        const token = registerResponse.body.accessToken;
+
+        const locations = await getCheckoutLocations();
+
+        const response = await request(app)
+            .post("/orders/add")
+            .set("X-Authorization", token)
+            .send({
+                ...order,
+                town: locations.addressCities.speedy[0]
+            });
 
         expect(response.status).toBe(403);
         expect(response.body.message).toBe("emptyCart");
@@ -74,6 +121,70 @@ describe("POST /orders/add", () => {
 
         expect(response.status).toBe(400);
         expect(response.body.message).toBe("allFields");
+    });
+
+    it("returns an error if the city ID is invalid", async () => {
+        const registerResponse = await registerSuccessfulUser();
+        const token = registerResponse.body.accessToken;
+
+        const response = await request(app)
+            .post("/orders/add")
+            .set("X-Authorization", token)
+            .send({
+                ...order,
+                town: {
+                    id: -1,
+                    name: "Invalid city"
+                }
+            });
+
+        expect(response.status).toBe(400);
+    });
+
+    it("returns an error if the office ID is invalid", async () => {
+        const registerResponse = await registerSuccessfulUser();
+        const token = registerResponse.body.accessToken;
+
+        const locations = await getCheckoutLocations();
+        const city = locations.officeCities.speedy[0];
+
+        const response = await request(app)
+            .post("/orders/add")
+            .set("X-Authorization", token)
+            .send({
+                ...order,
+                deliveryMethod: "toOffice",
+                town: city,
+                office: {
+                    id: -1
+                }
+            });
+
+        expect(response.status).toBe(400);
+    });
+
+    it("returns an error if the office belongs to another city", async () => {
+        const registerResponse = await registerSuccessfulUser();
+        const token = registerResponse.body.accessToken;
+
+        const locations = await getCheckoutLocations();
+        const office = locations.offices.speedy[0];
+
+        const otherCity = locations.officeCities.speedy.find(
+            city => city.id !== office.city.id
+        );
+
+        const response = await request(app)
+            .post("/orders/add")
+            .set("X-Authorization", token)
+            .send({
+                ...order,
+                deliveryMethod: "toOffice",
+                town: otherCity,
+                office
+            });
+
+        expect(response.status).toBe(400);
     });
 
     it("returns an error if the access token is invalid", async () => {

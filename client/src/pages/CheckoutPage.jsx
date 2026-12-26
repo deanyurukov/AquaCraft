@@ -129,7 +129,7 @@ const CheckoutPage = () => {
             return { ...prev };
         });
         setProducts([]);
-        // navigate(`/profile/order/${data.data._id}/details`);
+        navigate(`/profile/order/${data.data._id}/details`);
 
         try {
             // emailjs.send(emailConfig.supportService, emailConfig.orderTemplate, data.data);

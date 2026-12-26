@@ -49,10 +49,15 @@ export async function createProduct(overrides = {}) {
 export async function createOrder(userId, productId, overrides = {}) {
     return await Order.create({
         name: "Test User",
-        town: "plovdiv",
+        town: {
+            id: 68134,
+            name: "София, общ. Столична, обл. София (столица)"
+        },
         phone: "+359888123456",
         email: "test@example.com",
         courier: "speedy",
+        deliveryMethod: "toAddress",
+        street: "Test Street 1",
         userId,
         orderData: [{ product: productId, quantity: 2 }],
         ...overrides

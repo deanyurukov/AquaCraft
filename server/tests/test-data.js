@@ -17,13 +17,15 @@ export const product = {
 
 export const order = {
     name: "Test User",
-    town: "plovdiv",
     phone: "+359888123456",
-    email: "test@example.com",
+    email: user.email,
     courier: "speedy",
-    deliveryOffice: {
-        id: "10",
-        name: "Test office name",
-        address: "Test office address"
-    }
+    deliveryMethod: "toAddress",
+    town: {
+        id: 68134,
+        name: "София, общ. Столична, обл. София (столица)"
+    },
+    street: "Test Street 1",
+    entrance: "A",
+    instructions: ""
 };
