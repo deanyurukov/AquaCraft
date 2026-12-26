@@ -163,6 +163,18 @@ const CheckoutPage = () => {
                         </div>
 
                         {
+                            isAddressDelivery &&
+                            <>
+                                <Input label={`${t("checkout.street")}*`} name={"street"} type={"text"} />
+                                <Input label={`${t("checkout.entranceFloorApartment")}*`} name={"entrance"} type={"text"} />
+                                <div className="form-item">
+                                    <label htmlFor="instructions">{t("checkout.instructions")}*</label>
+                                    <textarea className="item" name="instructions" id="instructions"></textarea>
+                                </div>
+                            </>
+                        }
+
+                        {
                             !isAddressDelivery &&
                             <div>
                                 <label>{t("checkout.office")}*</label>

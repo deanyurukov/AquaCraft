@@ -369,9 +369,6 @@
         "toOffice": "To office",
         "officeDescription": "Collection from a courier office",
         "street": "Street and number",
-        "entrance": "Entrance",
-        "floor": "Floor",
-        "apartment": "Apartment",
         "entranceFloorApartment": "Entrance / floor / apartment",
         "instructions": "Additional information"
     },
