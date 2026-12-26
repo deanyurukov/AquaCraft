@@ -10,7 +10,6 @@ import { calculateTotalPrice } from "../services/helpers.js";
 import { useTranslation } from "react-i18next";
 import emailConfig from "../configs/email-config.js";
 import SelectInput from "../components/SelectInput.jsx";
-import Select, { components } from "react-select";
 import SearchableSelect from "../components/SearchableSelect.jsx";
 
 const DeliveryWayOption = ({ isSelected, iconClass, title, desc, ...props }) => {
@@ -40,6 +39,8 @@ const CheckoutPage = () => {
     const [selectedCourier, setSelectedCourier] = useState("speedy");
     const [cities, setCities] = useState([]);
     const [selectedCity, setSelectedCity] = useState(null);
+    const [offices, setOffices] = useState(null);
+    const [selectedOffice, setSelectedOffice] = useState(null);
 
     async function fetchProducts() {
         setLoading(true);
@@ -69,7 +70,7 @@ const CheckoutPage = () => {
 
     useEffect(() => {
         if (!locations) return;
-        const cityValue = isAddressDelivery ? "officeCities" : "addressCities";
+        const cityValue = isAddressDelivery ? "addressCities" : "officeCities";
         const cities = locations[cityValue][selectedCourier];
         setCities(cities);
         setSelectedCity(cities.length > 0
@@ -77,6 +78,17 @@ const CheckoutPage = () => {
             : null
         );
     }, [locations, isAddressDelivery, selectedCourier]);
+
+    useEffect(() => {
+        if (selectedCity) {
+            const offices = locations.offices[selectedCourier].filter(office => office.city.name === selectedCity.label);
+            setOffices(offices);
+            setSelectedOffice(offices.length > 0
+                ? { value: offices[0].id, label: offices[0][i18n.language] }
+                : null
+            )
+        }
+    }, [selectedCity, i18n.language]);
 
     async function onSubmit(e) {
         e.preventDefault();
@@ -149,6 +161,22 @@ const CheckoutPage = () => {
                                 }))}
                             />
                         </div>
+
+                        {
+                            !isAddressDelivery &&
+                            <div>
+                                <label>{t("checkout.office")}*</label>
+                                <SearchableSelect
+                                    value={selectedOffice}
+                                    onChange={setSelectedOffice}
+                                    name="office"
+                                    options={offices.map(office => ({
+                                        value: office.id,
+                                        label: office[i18n.language]
+                                    }))}
+                                />
+                            </div>
+                        }
                     </form>
                 </div>
 

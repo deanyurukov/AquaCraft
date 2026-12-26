@@ -37,8 +37,8 @@ export async function getCheckoutLocations() {
 
     return {
         offices: {
-            speedy: speedyOffices.map(({ city, ...office }) => office),
-            econt: econtOffices.map(({ city, ...office }) => office)
+            speedy: speedyOffices,
+            econt: econtOffices
         },
         officeCities: {
             speedy: getOfficeCities(speedyOffices),

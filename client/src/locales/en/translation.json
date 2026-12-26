@@ -359,6 +359,7 @@
         "phone": "Phone Number",
         "email": "Email",
         "courier": "Courier",
+        "office": "Office",
         "product": "Product",
         "price": "Price",
         "total": "Total price",
