@@ -9,7 +9,7 @@ import { getCheckoutLocations } from '../utils/courier-util.js';
 const router = express.Router();
 
 router.post("/add", async (req, res) => {
-    // return res.status(307).send({ message: "endpoint not available for now." });
+    return res.status(307).send({ message: "endpoint not available for now." });
 
     const [isValid, message, data] = await isUserValid(req.headers["x-authorization"]);
     const { name, town, phone, email, courier, deliveryMethod, ...additional } = req.body;
