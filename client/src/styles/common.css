@@ -154,7 +154,8 @@ select {
 input.item,
 textarea.item,
 select.item,
-label.item.method {
+label.item.method,
+.PhoneInput {
     border: 2px solid var(--color-gray);
     outline: none;
     width: 100%;
@@ -177,6 +178,29 @@ label.item.method {
 
     &::placeholder {
         color: #b5b5b5;
+    }
+}
+
+.PhoneInput {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:has(input:focus) {
+        border-color: var(--color-primary);
+        border-radius: 3px;
+    }
+
+    .PhoneInputCountry {
+        gap: 0.25rem;
+        justify-content: space-between;
+    }
+
+    .PhoneInputInput {
+        border: none;
+        outline: none;
+        padding: 0;
+        min-width: 0;
     }
 }
 

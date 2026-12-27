@@ -11,6 +11,8 @@ import { useTranslation } from "react-i18next";
 import emailConfig from "../configs/email-config.js";
 import SelectInput from "../components/SelectInput.jsx";
 import SearchableSelect from "../components/SearchableSelect.jsx";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 const DeliveryWayOption = ({ isSelected, iconClass, title, desc, ...props }) => {
     return (
@@ -41,6 +43,7 @@ const CheckoutPage = () => {
     const [selectedCity, setSelectedCity] = useState(null);
     const [offices, setOffices] = useState([]);
     const [selectedOffice, setSelectedOffice] = useState(null);
+    const [phone, setPhone] = useState("");
 
     async function fetchProducts() {
         setLoading(true);
@@ -95,43 +98,43 @@ const CheckoutPage = () => {
         if (submitLoading) return;
         setSubmitLoading(true);
 
-        const formData = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
-
-        const requestBody = {
-            name: formData.name.trim(),
-            phone: formData.phone.trim(),
-            email: formData.email.trim(),
-            deliveryMethod: isAddressDelivery ? "toAddress" : "toOffice",
-            courier: selectedCourier,
-            town: cities.find(c => c.id === selectedCity.value)
-        }
-
-        if (requestBody.deliveryMethod === "toAddress") {
-            requestBody.street = formData.street.trim();
-            requestBody.entrance = formData.entrance.trim();
-            requestBody.instructions = formData.instructions.trim();
-        }
-        else {
-            requestBody.office = offices.find(o => o.id === selectedOffice.value);
-        }
-
-        const [data, error] = await ordersService.addOrder(requestBody);
-
-        if (error) {
-            getErrorAndDisplay(error);
-            setSubmitLoading(false);
-            return;
-        }
-
-        getErrorAndDisplay(data.message);
-        setUser(prev => {
-            prev.productsInCart = [];
-            return { ...prev };
-        });
-        setProducts([]);
-        navigate(`/profile/order/${data.data._id}/details`);
-
         try {
+            const formData = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
+
+            const requestBody = {
+                name: formData.name.trim(),
+                phone,
+                email: formData.email.trim(),
+                deliveryMethod: isAddressDelivery ? "toAddress" : "toOffice",
+                courier: selectedCourier,
+                town: cities.find(c => c.id === selectedCity.value)
+            }
+
+            if (requestBody.deliveryMethod === "toAddress") {
+                requestBody.street = formData.street.trim();
+                requestBody.entrance = formData.entrance.trim();
+                requestBody.instructions = formData.instructions.trim();
+            }
+            else {
+                requestBody.office = offices.find(o => o.id === selectedOffice.value);
+            }
+
+            // const [data, error] = await ordersService.addOrder(requestBody);
+
+            if (error) {
+                getErrorAndDisplay(error);
+                setSubmitLoading(false);
+                return;
+            }
+
+            getErrorAndDisplay(data.message);
+            setUser(prev => {
+                prev.productsInCart = [];
+                return { ...prev };
+            });
+            setProducts([]);
+            navigate(`/profile/order/${data.data._id}/details`);
+
             // emailjs.send(emailConfig.supportService, emailConfig.orderTemplate, data.data);
         }
         catch (error) {
@@ -155,8 +158,19 @@ const CheckoutPage = () => {
                     <h2>{t("checkout.details")}</h2>
                     <form>
                         <Input label={`${t("checkout.name")}*`} name={"name"} />
-                        <Input label={`${t("checkout.phone")}*`} name={"phone"} type={"phone"} placeholder={"+359 123 456 789"} />
                         <Input label={`${t("checkout.email")}*`} name={"email"} type={"email"} value={userEmail} />
+
+                        <div>
+                            <label>{t("checkout.phone")}*</label>
+                            <PhoneInput
+                                defaultCountry="BG"
+                                international
+                                withCountryCallingCode
+                                countryCallingCodeEditable={false}
+                                value={phone}
+                                onChange={setPhone}
+                            />
+                        </div>
 
                         <div className="deliveries">
                             <DeliveryWayOption onClick={() => setAddressDelivery(true)} isSelected={isAddressDelivery} iconClass="fa-solid fa-house" title={t("checkout.toAddress")} desc={t("checkout.addressDescription")} />
@@ -232,8 +246,8 @@ const CheckoutPage = () => {
                         <h5>€{totalPrice.toFixed(2)}</h5>
                     </div>
 
-                    {/* <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
-                    <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
+                    <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
+                    {/* <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
                 </div>
             </div>
         </div>
