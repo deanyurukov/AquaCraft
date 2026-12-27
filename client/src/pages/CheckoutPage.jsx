@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import emailConfig from "../configs/email-config.js";
 import SelectInput from "../components/SelectInput.jsx";
 import SearchableSelect from "../components/SearchableSelect.jsx";
-import PhoneInput from "react-phone-number-input";
+import PhoneInput, { isPossiblePhoneNumber } from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
 const DeliveryWayOption = ({ isSelected, iconClass, title, desc, ...props }) => {
@@ -99,6 +99,11 @@ const CheckoutPage = () => {
         setSubmitLoading(true);
 
         try {
+            if (!phone || !isPossiblePhoneNumber(phone)) {
+                getErrorAndDisplay("phone.invalid");
+                return;
+            }
+
             const formData = Object.fromEntries(new FormData(e.target.closest(".content").querySelector("form")));
 
             const requestBody = {
@@ -119,7 +124,7 @@ const CheckoutPage = () => {
                 requestBody.office = offices.find(o => o.id === selectedOffice.value);
             }
 
-            // const [data, error] = await ordersService.addOrder(requestBody);
+            const [data, error] = await ordersService.addOrder(requestBody);
 
             if (error) {
                 getErrorAndDisplay(error);
@@ -246,8 +251,8 @@ const CheckoutPage = () => {
                         <h5>€{totalPrice.toFixed(2)}</h5>
                     </div>
 
-                    <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
-                    {/* <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
+                    {/* <button onClick={onSubmit} disabled={submitLoading} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button> */}
+                    <button onClick={onSubmit} disabled={true} className="link primary" type="submit">{submitLoading ? t("common.loading") : t("checkout.finish")}</button>
                 </div>
             </div>
         </div>

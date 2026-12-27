@@ -19,7 +19,7 @@ const orderSchema = new Schema(
         phone: {
             type: String,
             required: [true, "allFields"],
-            match: [/^\+?359[\s]?8\d{2}[\s]?\d{3}[\s]?\d{3}$/, "phone.invalid"]
+            match: [/^\+[1-9]\d{1,14}$/, "phone.invalid"]
         },
         courier: {
             type: String,
