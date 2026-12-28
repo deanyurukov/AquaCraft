@@ -12,15 +12,21 @@ const CartPage = () => {
 
     function loadInCart() {
         setInCart(prev => {
+            const updatedCart = [...prev];
+
             products.forEach(p => {
                 const productInCart = user.productsInCart.find(c => p._id === c.product);
+                const productAlreadyAdded = updatedCart.some(c => c.product._id === p._id);
 
-                if (productInCart) {
-                    prev.push({ quantity: productInCart.quantity, product: p });
+                if (productInCart && !productAlreadyAdded) {
+                    updatedCart.push({
+                        quantity: productInCart.quantity,
+                        product: p
+                    });
                 }
             });
 
-            return [...prev];
+            return updatedCart;
         });
     }
 
