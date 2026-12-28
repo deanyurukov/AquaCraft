@@ -184,7 +184,7 @@ const CheckoutPage = () => {
 
                         <div>
                             <label>{t("checkout.courier")}*</label>
-                            <SelectInput onChange={(e) => setSelectedCourier(e.target.value)} value={selectedCourier} name={"courier"} options={[{ text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }]} />
+                            <SelectInput onChange={(e) => setSelectedCourier(e.target.value)} value={selectedCourier} name={"courier"} options={[{ text: "Speedy", val: "speedy" }, { text: "Econt", val: "econt" }, { text: "Pigeon Express", val: "pigeon" }]} />
                         </div>
 
                         <div>
