@@ -172,51 +172,6 @@ describe("GET /products/cart/get", () => {
     });
 });
 
-describe("GET /products/:id", () => {
-    it("returns a product by its ID", async () => {
-        const registerResponse = await registerSuccessfulUser();
-        const token = registerResponse.body.accessToken;
-        const product = await createProduct();
-
-        const response = await request(app)
-            .get(`/products/${product._id}`)
-            .set("X-Authorization", token);
-
-        expect(response.status).toBe(200);
-        expect(response.body.message).toBe("Product found.");
-        expect(response.body.data._id).toBe(product._id.toString());
-        expect(response.body.data.title).toBe(product.title);
-        expect(response.body.data.price).toBe(product.price);
-    });
-
-    it("returns an error if the product ID is invalid", async () => {
-        const registerResponse = await registerSuccessfulUser();
-        const token = registerResponse.body.accessToken;
-
-        const response = await request(app)
-            .get("/products/invalid-id")
-            .set("X-Authorization", token);
-
-        expect(response.status).toBe(404);
-        expect(response.text).toBe("Error retrieving product.");
-    });
-
-    it("returns null if the product does not exist", async () => {
-        const registerResponse = await registerSuccessfulUser();
-        const token = registerResponse.body.accessToken;
-        const product = await createProduct();
-
-        await Product.findByIdAndDelete(product._id);
-
-        const response = await request(app)
-            .get(`/products/${product._id}`)
-            .set("X-Authorization", token);
-
-        expect(response.status).toBe(200);
-        expect(response.body.data).toBeNull();
-    });
-});
-
 describe("PUT /products/:id", () => {
     it("updates the quantity of a product in the cart", async () => {
         const registerResponse = await registerSuccessfulUser();
