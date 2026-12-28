@@ -73,7 +73,11 @@ const CheckoutPage = () => {
 
     useEffect(() => {
         if (!locations) return;
+        
         const cityValue = isAddressDelivery ? "addressCities" : "officeCities";
+
+        if (!locations[cityValue]) return;
+
         const cities = locations[cityValue][selectedCourier];
         setCities(cities);
         setSelectedCity(cities.length > 0
