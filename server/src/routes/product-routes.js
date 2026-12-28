@@ -56,18 +56,6 @@ router.get("/cart/get", async (req, res) => {
     }
 });
 
-router.get("/:id", async (req, res) => {
-    const { id } = req.params;
-
-    try {
-        const product = await Product.findById(id);
-        return res.status(200).send({ message: "Product found.", data: product });
-    }
-    catch (err) {
-        return res.status(404).end("Error retrieving product.");
-    }
-});
-
 router.put("/:id", async (req, res) => {
     const { id } = req.params;
     const { quantity } = req.body;
