@@ -12,7 +12,6 @@
     .filters {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        flex-wrap: wrap;
         gap: 1rem 2rem;
         width: 100%;
 

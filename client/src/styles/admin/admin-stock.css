@@ -12,6 +12,18 @@
     }
 
     #filter {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem 2rem;
+
+        @media (width <=500px) {
+            grid-template-columns: repeat(2, 1fr);
+
+            :first-child {
+                grid-column: 1 / span 2;
+            }
+        }
+
         span {
             position: relative;
             display: flex;
@@ -29,15 +41,12 @@
             }
         }
 
-        select {
-            width: 25%;
-        }
-
         button {
+            height: 100%;
             border: 2px solid var(--color-gray);
             outline: none;
             font-size: 0.9rem;
-            padding: 1rem 1.5rem;
+            padding: 0 1.5rem;
             color: #000000;
             transition: all 0.2s linear;
             background: white;
