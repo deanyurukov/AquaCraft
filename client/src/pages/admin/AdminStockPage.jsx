@@ -99,7 +99,7 @@ const AdminStockPage = () => {
                     ]}
                 />
 
-                <button onClick={exportData}>{t("admin.products.export")}</button>
+                <button onClick={exportData}>{t("admin.products.export")} <i class="fa-solid fa-file-excel"></i></button>
             </div>
 
             <div className="stock products">

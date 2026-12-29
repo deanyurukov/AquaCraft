@@ -42,7 +42,7 @@
 
     .dropdown {
         display: none;
-        width: 90%;
+        width: 100%;
         justify-content: space-between;
         align-items: center;
         background: #F4F5F7;
