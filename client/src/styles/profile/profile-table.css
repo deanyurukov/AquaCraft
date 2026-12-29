@@ -5,6 +5,15 @@ span#profile-table {
     scrollbar-width: thin;
     scrollbar-color: var(--color-primary) transparent;
 
+    &>h4 {
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: gray;
+        padding: 1rem 3rem;
+        text-align: center;
+        text-wrap: balance;
+    }
+
     thead th:first-child,
     tbody td:first-child {
         position: sticky;
@@ -27,6 +36,7 @@ span#profile-table {
             text-align: left;
 
             tr {
+
                 td,
                 th {
                     border: 0.5px solid #e4e4e4;

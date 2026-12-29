@@ -8,9 +8,17 @@
     @media (width <=1020px) {
         width: 100%;
     }
-
-    select {
-        width: 25%;
+    
+    .filters {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+        width: 100%;
+        
+        select {
+            width: 33%;
+        }
     }
 
     h6 {

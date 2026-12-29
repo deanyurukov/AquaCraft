@@ -12,10 +12,14 @@ const AdminOrdersPage = () => {
     const [displayOrders, setDisplayOrders] = useState([]);
     const [loading, setLoading] = useState(false);
     const { t } = useTranslation();
-    const [filter, setFilter] = useState("all");
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const { getErrorAndDisplay } = useContext(appContext);
+    const [filter, setFilter] = useState({
+        status: "all",
+        courier: "all",
+        city: "all"
+    });
 
     async function getOrders() {
         setLoading(true);
@@ -27,8 +31,11 @@ const AdminOrdersPage = () => {
         setLoading(false);
     }
 
-    function onFilter(e) {
-        setFilter(e.target.value);
+    function onFilterChange(field, value) {
+        setFilter(prev => {
+            prev[field] = value;
+            return { ...prev };
+        });
     }
 
     useEffect(() => {
@@ -38,12 +45,16 @@ const AdminOrdersPage = () => {
     useEffect(() => {
         let tempOrders = [...orders];
 
-        if (filter === "completed") {
+        if (filter.status === "completed") {
             tempOrders = tempOrders.filter(order => order.isCompleted === true);
         }
 
-        if (filter === "not_completed") {
+        if (filter.status === "not_completed") {
             tempOrders = tempOrders.filter(order => order.isCompleted === false);
+        }
+
+        if (filter.courier !== "all") {
+            tempOrders = tempOrders.filter(order => order.courier === filter.courier);
         }
 
         setDisplayOrders(tempOrders);
@@ -53,15 +64,26 @@ const AdminOrdersPage = () => {
     useEffect(() => {
         const filter = Object.fromEntries(searchParams);
 
-        if (filter.filter) {
-            setFilter(filter.filter);
+        if (filter.status) {
+            setFilter(prev => {
+                prev.status = filter.status;
+                return { ...prev };
+            });
+        }
+
+        if (filter.courier) {
+            setFilter(prev => {
+                prev.courier = filter.courier;
+                return { ...prev };
+            });
         }
     }, [searchParams, orders]);
 
     const updateURL = () => {
         const params = new URLSearchParams();
 
-        if (filter !== "all") params.set('filter', filter);
+        if (filter.status !== "all") params.set('status', filter.status);
+        if (filter.courier !== "all") params.set('courier', filter.courier);
 
         navigate(`/admin/orders?${params.toString()}`);
     };
@@ -95,17 +117,28 @@ const AdminOrdersPage = () => {
         <div id="profile-orders">
             <h6>{t("admin.orders.title")}</h6>
 
-            <SelectInput
-                key={filter || "all-orders"}
-                name="filter"
-                value={filter}
-                onChange={onFilter}
-                options={[
-                    { val: "all", text: t("admin.orders.all") },
-                    { val: "completed", text: t("admin.orders.completed") },
-                    { val: "not_completed", text: t("admin.orders.notCompleted") }
-                ]}
-            />
+            <div className="filters">
+                <SelectInput
+                    value={filter.status}
+                    onChange={(e) => onFilterChange("status", e.target.value)}
+                    options={[
+                        { val: "all", text: t("admin.orders.all") },
+                        { val: "completed", text: t("admin.orders.completed") },
+                        { val: "not_completed", text: t("admin.orders.notCompleted") }
+                    ]}
+                />
+
+                <SelectInput
+                    value={filter.courier} 
+                    onChange={(e) => onFilterChange("courier", e.target.value)}
+                    options={[
+                        { val: "all", text: t("admin.orders.all") },
+                        { val: "speedy", text: "Speedy" },
+                        { val: "econt", text: "Econt" },
+                        { val: "pigeon", text: "Pigeon Express" }
+                    ]}
+                />
+            </div>
 
             <ProfileTable orders={displayOrders} isAdmin={true} complete={completeOrder} />
         </div>
