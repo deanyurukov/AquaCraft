@@ -30,7 +30,7 @@ const AdminOrdersPage = () => {
         setDisplayOrders(orders);
 
         const cities = [...new Map(
-            orders.map(order => [order.town.id, order.town])
+            orders.map(order => [order.town.name, order.town])
         ).values()].sort((a, b) => a.name.localeCompare(b.name));
 
         setAvailableCities(cities);
