@@ -15,6 +15,7 @@ const AdminOrdersPage = () => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const { getErrorAndDisplay } = useContext(appContext);
+    const [availableCities, setAvailableCities] = useState([]);
     const [filter, setFilter] = useState({
         status: "all",
         courier: "all",
@@ -27,6 +28,12 @@ const AdminOrdersPage = () => {
         const orders = await ordersService.getAll();
         setOrders(orders);
         setDisplayOrders(orders);
+
+        const cities = [...new Map(
+            orders.map(order => [order.town.id, order.town])
+        ).values()].sort((a, b) => a.name.localeCompare(b.name));
+
+        setAvailableCities(cities);
 
         setLoading(false);
     }
@@ -57,6 +64,10 @@ const AdminOrdersPage = () => {
             tempOrders = tempOrders.filter(order => order.courier === filter.courier);
         }
 
+        if (filter.city !== "all") {
+            tempOrders = tempOrders.filter(order => order.town.id === Number(filter.city) || order.town.name === filter.city);
+        }
+
         setDisplayOrders(tempOrders);
         updateURL();
     }, [filter, orders]);
@@ -77,6 +88,13 @@ const AdminOrdersPage = () => {
                 return { ...prev };
             });
         }
+
+        if (filter.city) {
+            setFilter(prev => {
+                prev.city = filter.city;
+                return { ...prev };
+            });
+        }
     }, [searchParams, orders]);
 
     const updateURL = () => {
@@ -84,6 +102,7 @@ const AdminOrdersPage = () => {
 
         if (filter.status !== "all") params.set('status', filter.status);
         if (filter.courier !== "all") params.set('courier', filter.courier);
+        if (filter.city !== "all") params.set('city', filter.city);
 
         navigate(`/admin/orders?${params.toString()}`);
     };
@@ -129,13 +148,22 @@ const AdminOrdersPage = () => {
                 />
 
                 <SelectInput
-                    value={filter.courier} 
+                    value={filter.courier}
                     onChange={(e) => onFilterChange("courier", e.target.value)}
                     options={[
                         { val: "all", text: t("admin.orders.all") },
                         { val: "speedy", text: "Speedy" },
                         { val: "econt", text: "Econt" },
                         { val: "pigeon", text: "Pigeon Express" }
+                    ]}
+                />
+
+                <SelectInput
+                    value={filter.city}
+                    onChange={(e) => onFilterChange("city", e.target.value)}
+                    options={[
+                        { val: "all", text: t("admin.orders.all") },
+                        ...availableCities.map(c => { return { val: c.id, text: c.name } })
                     ]}
                 />
             </div>

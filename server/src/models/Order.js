@@ -40,7 +40,7 @@ const orderSchema = new Schema(
         town: {
             id: {
                 type: Number,
-                required: true,
+                default: null,
             },
             name: {
                 type: String,
