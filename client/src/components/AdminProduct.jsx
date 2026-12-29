@@ -10,12 +10,13 @@ const AdminProduct = ({ product, changeStock }) => {
     const onSubmit = async (formData) => {
         const { changed_stock } = Object.fromEntries(formData);
 
-        if (changed_stock === "" || Number(changed_stock) === 0) {
+        if (changed_stock === "") {
             getErrorAndDisplay("allFields");
             return;
         }
 
         if (confirm(t("admin.products.confirm"))) {
+            if (Number(changed_stock) === 0) return;
             const [data, error] = await productsService.changeInStock(product._id, changed_stock);
 
             if (data) {
