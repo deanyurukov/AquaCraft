@@ -10,7 +10,7 @@ const AdminProduct = ({ product, changeStock }) => {
     const onSubmit = async (formData) => {
         const { changed_stock } = Object.fromEntries(formData);
 
-        if (changed_stock === "") {
+        if (changed_stock === "" || Number(changed_stock) === 0) {
             getErrorAndDisplay("allFields");
             return;
         }
