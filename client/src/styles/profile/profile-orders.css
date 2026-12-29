@@ -10,14 +10,18 @@
     }
     
     .filters {
-        display: flex;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         flex-wrap: wrap;
-        gap: 2rem;
+        gap: 1rem 2rem;
         width: 100%;
-        
-        select {
-            width: 30%;
+
+        @media (width <= 500px) {
+            grid-template-columns: repeat(2, 1fr);
+
+            :last-child {
+                grid-column: 1 / span 2;
+            }
         }
     }
 
