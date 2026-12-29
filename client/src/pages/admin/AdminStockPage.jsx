@@ -102,13 +102,15 @@ const AdminStockPage = () => {
                 <button onClick={exportData}>{t("admin.products.export")}</button>
             </div>
 
-            {
-                displayProducts.length === 0 ? 
-                    <p>{t("products.empty")}</p> :
-                    displayProducts.map(product => (
-                        <AdminProduct product={product} changeStock={changeStock} key={product._id} />
-                    ))
-            }
+            <div className="stock products">
+                {
+                    displayProducts.length === 0 ?
+                        <p>{t("products.empty")}</p> :
+                        displayProducts.map(product => (
+                            <AdminProduct product={product} changeStock={changeStock} key={product._id} />
+                        ))
+                }
+            </div>
         </div>
     );
 }

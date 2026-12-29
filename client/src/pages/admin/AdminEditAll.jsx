@@ -82,13 +82,15 @@ const AdminEditAll = () => {
                 <input className="item" onChange={onSearch} type="text" name="search" id="search" value={search} placeholder={`${t("admin.editAll.search")}...`} />
             </span>
 
-            {
-                displayProducts.length === 0 ?
-                    <p>{t("products.empty")}</p> :
-                    displayProducts.map(product => (
-                        <AdminEditProduct key={product._id} product={product} deleteProduct={deleteProduct} />
-                    ))
-            }
+            <div className="edit-all products">
+                {
+                    displayProducts.length === 0 ?
+                        <p>{t("products.empty")}</p> :
+                        displayProducts.map(product => (
+                            <AdminEditProduct key={product._id} product={product} deleteProduct={deleteProduct} />
+                        ))
+                }
+            </div>
         </div>
     );
 }
