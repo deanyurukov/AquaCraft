@@ -74,7 +74,7 @@ const OrderDetailsPage = () => {
                             <td>{order.name}</td>
                             <td>{order.email}</td>
                             <td>{order.phone}</td>
-                            <td>{order.town.name}</td>
+                            <td>{order.town?.name}</td>
                             <td>{order.courier}</td>
                         </tr>
                     </tbody>
